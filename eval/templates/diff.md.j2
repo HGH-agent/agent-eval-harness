@@ -1,0 +1,64 @@
+# 回归 diff 报告：{{ diff.run_a.label }} → {{ diff.run_b.label }}
+
+> run A：`{{ diff.run_a.run_id }}`（{{ diff.run_a.created_at }}） · run B：`{{ diff.run_b.run_id }}`（{{ diff.run_b.created_at }}）
+> 口径：按 task_id 对齐；变好 = 规则判分由失败变通过；变坏 = 通过变失败；指标 delta = B − A。
+
+## 一、核心指标变化
+
+| 指标 | run A | run B | 变化 | 结论 |
+| --- | ---: | ---: | ---: | --- |
+{% for m in diff.metrics -%}
+| {{ m.name }} | {{ m.a_display }} | {{ m.b_display }} | {{ m.delta_display }} | {{ m.verdict }} |
+{% endfor %}
+
+## 二、题目变化
+
+- 变好 **{{ diff.improved|length }}** 题 · 变坏 **{{ diff.regressed|length }}** 题 · 保持通过 {{ diff.unchanged_pass }} 题 · 保持失败 {{ diff.unchanged_fail }} 题
+- 仅 run A 有：{{ diff.only_in_a|length }} 题；仅 run B 有：{{ diff.only_in_b|length }} 题
+
+### 变好题目（{{ diff.improved|length }}）
+
+{% if diff.improved -%}
+| ID | 类别 | 问题 | run A 原因 | run B 原因 | run B SQL 摘要 |
+| --- | --- | --- | --- | --- | --- |
+{% for t in diff.improved -%}
+| {{ t.task_id }} | {{ t.category }} | {{ t.question[:46] }} | {{ (t.a_reason or '')[:36] }} | {{ (t.b_reason or '')[:36] }} | `{{ (t.sql_b or '')[:80] }}` |
+{% endfor -%}
+{% else -%}
+无
+{% endif %}
+
+### 变坏题目（{{ diff.regressed|length }}）
+
+{% if diff.regressed -%}
+| ID | 类别 | 问题 | run A 原因 | run B 原因 | run B SQL 摘要 |
+| --- | --- | --- | --- | --- | --- |
+{% for t in diff.regressed -%}
+| {{ t.task_id }} | {{ t.category }} | {{ t.question[:46] }} | {{ (t.a_reason or '')[:36] }} | {{ (t.b_reason or '')[:36] }} | `{{ (t.sql_b or '')[:80] }}` |
+{% endfor -%}
+{% else -%}
+无
+{% endif %}
+
+## 三、分类别通过率变化
+
+| 类别 | run A 通过率 | run B 通过率 | 变化 |
+| --- | ---: | ---: | ---: |
+{% for c in diff.by_category -%}
+| {{ c.category }} | {{ "%.2f"|format(c.a_pass_rate * 100) }}%（{{ c.a_passed }}/{{ c.a_count }}） | {{ "%.2f"|format(c.b_pass_rate * 100) }}%（{{ c.b_passed }}/{{ c.b_count }}） | {{ "%+.2f"|format(c.delta * 100) }} pp |
+{% endfor %}
+
+## 四、成本与延迟变化
+
+| 指标 | run A | run B | 变化 |
+| --- | ---: | ---: | ---: |
+| 总成本（元） | ¥{{ "%.4f"|format(diff.cost.a_total) }} | ¥{{ "%.4f"|format(diff.cost.b_total) }} | {{ "%+.4f"|format(diff.cost.delta) }}（{{ "%+.1f"|format(diff.cost.delta_pct) }}%） |
+| 单次成本（元） | ¥{{ "%.4f"|format(diff.cost.a_avg) }} | ¥{{ "%.4f"|format(diff.cost.b_avg) }} | {{ "%+.4f"|format(diff.cost.b_avg - diff.cost.a_avg) }}（{{ "%+.1f"|format(diff.cost.avg_delta_pct) }}%） |
+| P95 延迟（ms） | {{ "%.0f"|format(diff.latency.a_p95) }} | {{ "%.0f"|format(diff.latency.b_p95) }} | {{ "%+.0f"|format(diff.latency.b_p95 - diff.latency.a_p95) }} ms |
+| 平均延迟（ms） | {{ "%.0f"|format(diff.latency.a_avg) }} | {{ "%.0f"|format(diff.latency.b_avg) }} | {{ "%+.0f"|format(diff.latency.b_avg - diff.latency.a_avg) }} ms |
+| 平均查询次数 | {{ "%.2f"|format(diff.query.a_avg) }} | {{ "%.2f"|format(diff.query.b_avg) }} | {{ "%+.2f"|format(diff.query.b_avg - diff.query.a_avg) }} |
+| 平均 LLM 调用 | {{ "%.2f"|format(diff.query.a_llm) }} | {{ "%.2f"|format(diff.query.b_llm) }} | {{ "%+.2f"|format(diff.query.b_llm - diff.query.a_llm) }} |
+
+## 五、结论
+
+{{ diff.conclusion }}

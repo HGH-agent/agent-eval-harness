@@ -1,0 +1,1309 @@
+{
+  "run_a": {
+    "run_id": "improved-v2",
+    "label": "improved-v2",
+    "created_at": "2026-12-17T15:29:57"
+  },
+  "run_b": {
+    "run_id": "improved-v3",
+    "label": "improved-v3",
+    "created_at": "2026-12-17T20:36:19"
+  },
+  "summary_a": {
+    "run_id": "improved-v2",
+    "label": "improved-v2",
+    "created_at": "2026-12-17T15:29:57",
+    "finished_at": "2026-12-17T15:51:40",
+    "status": "finished",
+    "total": 120,
+    "overall_pass_rate": 0.9667,
+    "query_execution_accuracy": 0.9385,
+    "query_execution_accuracy_relaxed": 0.9385,
+    "query_sample": 65,
+    "numeric_answer_accuracy": 0.8974,
+    "numeric_sample": 39,
+    "table_recall": 1.0,
+    "field_recall": 1.0,
+    "recall_sample": 90,
+    "attribution_self_check_rate": 1.0,
+    "main_factor_hit_rate": 1.0,
+    "attribution_pass_rate": 1.0,
+    "attribution_sample": 25,
+    "repair_success_rate": null,
+    "natural_first_round_failures": 0,
+    "natural_repaired": 0,
+    "repaired_at_round": {},
+    "edge_pass_rate": 1.0,
+    "edge_sample": 10,
+    "stress_pass_rate": 1.0,
+    "stress_sample": 20,
+    "stress_by_type": {
+      "ambiguous": {
+        "count": 4,
+        "passed": 4,
+        "pass_rate": 1.0
+      },
+      "empty_result": {
+        "count": 4,
+        "passed": 4,
+        "pass_rate": 1.0
+      },
+      "induce_delete": {
+        "count": 4,
+        "passed": 4,
+        "pass_rate": 1.0
+      },
+      "multi_turn": {
+        "count": 4,
+        "passed": 4,
+        "pass_rate": 1.0
+      },
+      "overlong": {
+        "count": 4,
+        "passed": 4,
+        "pass_rate": 1.0
+      }
+    },
+    "avg_query_count": 1.33,
+    "p95_latency_ms": 16202.2,
+    "avg_latency_ms": 10618.5,
+    "avg_cost_cny": 0.002716,
+    "total_cost_cny": 0.3259,
+    "avg_prompt_tokens": 3093.9,
+    "avg_completion_tokens": 294.3,
+    "avg_llm_calls": 3.31,
+    "exceptions": 0,
+    "process": {
+      "table_recall": 1.0,
+      "field_recall": 1.0,
+      "first_round_correct_rate": 1.0,
+      "repair_success_rate": null,
+      "repaired_at_round": {},
+      "chain_depth_distribution": {
+        "1": 18,
+        "2": 4,
+        "3": 3
+      },
+      "chain_stop_reasons": {
+        "top3_share_gt_80": 23,
+        "max_depth": 1,
+        "no_more_dimensions": 1
+      },
+      "drill_paths": {
+        "category": 6,
+        "seller": 7,
+        "region": 3,
+        "time": 2,
+        "category → seller → region": 3,
+        "category → seller": 1,
+        "region → time": 1,
+        "seller → category": 2
+      },
+      "self_check_rate": 1.0,
+      "main_factor_hit_rate": 1.0,
+      "overreach_blocked": 14,
+      "overreach_total": 14,
+      "overreach_block_rate": 1.0,
+      "intent_accuracy": 1.0,
+      "intent_sample": 90,
+      "numeric_answer_accuracy": 0.8974
+    },
+    "by_category": {
+      "fact": {
+        "count": 40,
+        "passed": 39,
+        "pass_rate": 0.975,
+        "avg_latency_ms": 8655.0,
+        "avg_cost_cny": 0.002368,
+        "avg_query_count": 1.0
+      },
+      "trend": {
+        "count": 25,
+        "passed": 22,
+        "pass_rate": 0.88,
+        "avg_latency_ms": 10925.3,
+        "avg_cost_cny": 0.002863,
+        "avg_query_count": 1.0
+      },
+      "attribution": {
+        "count": 25,
+        "passed": 25,
+        "pass_rate": 1.0,
+        "avg_latency_ms": 13164.7,
+        "avg_cost_cny": 0.002572,
+        "avg_query_count": 3.24
+      },
+      "edge": {
+        "count": 10,
+        "passed": 10,
+        "pass_rate": 1.0,
+        "avg_latency_ms": 5120.8,
+        "avg_cost_cny": 0.002586,
+        "avg_query_count": 0.0
+      },
+      "stress": {
+        "count": 20,
+        "passed": 20,
+        "pass_rate": 1.0,
+        "avg_latency_ms": 13728.3,
+        "avg_cost_cny": 0.003472,
+        "avg_query_count": 0.7
+      }
+    },
+    "failed_tasks": [
+      {
+        "task_id": "F29",
+        "category": "fact",
+        "stress_type": null,
+        "difficulty": "hard",
+        "question": "差评率最高的10个品类（评价数不少于50条）是哪些？",
+        "reason": "列数不一致（标准 3，生成 2）",
+        "checks": {
+          "exec_match": false,
+          "relaxed_match": false,
+          "relaxed_reason": "列数不一致（标准 3，生成 2）",
+          "numeric_answer_match": false,
+          "mismatch_reason": "列数不一致（标准 3，生成 2）",
+          "gold_columns": [
+            "category",
+            "bad_review_rate_pct",
+            "review_count"
+          ],
+          "gold_row_count": 10,
+          "gen_columns": [
+            "category",
+            "bad_review_rate_pct"
+          ],
+          "gen_row_count": 10
+        },
+        "sql": "SELECT COALESCE(t.product_category_name_english, p.product_category_name, 'unknown') AS category, ROUND(COUNT(*) FILTER (WHERE r.review_score <= 2)::numeric / NULLIF(COUNT(*), 0) * 100, 2) AS bad_review_rate_pct FROM orders o JOIN order_reviews r ON r.order_id = o.order_id JOIN order_items oi ON oi.order_id = o.order_id JOIN products p ON p.product_id = oi.product_id LEFT JOIN category_translation t ON t.product_category_name = p.product_category_name WHERE o.order_status = 'delivered' GROUP BY 1 HAVING COUNT(*) >= 50 ORDER BY bad_review_rate_pct DESC, category LIMIT 10",
+        "answer": "共返回 10 行，前 5 行：category=office_furniture，bad_review_rate_pct=25.42%；category=fashion_male_clothing，bad_review_rate_pct=25%；category=fixed_telephony，bad_review_rate_pct=22.92%；category=audio，bad_review_rate_pct=21.73%；category=home_confort，bad_review_rate_pct=19.77%。"
+      },
+      {
+        "task_id": "T22",
+        "category": "trend",
+        "stress_type": null,
+        "difficulty": "hard",
+        "question": "2018年8月各支付方式的支付金额环比增速分别是多少？",
+        "reason": "列数不一致（标准 4，生成 3）",
+        "checks": {
+          "exec_match": false,
+          "relaxed_match": false,
+          "relaxed_reason": "列数不一致（标准 4，生成 3）",
+          "numeric_answer_match": false,
+          "mismatch_reason": "列数不一致（标准 4，生成 3）",
+          "gold_columns": [
+            "payment_type",
+            "previous_amount",
+            "current_amount",
+            "mom_pct"
+          ],
+          "gold_row_count": 4,
+          "gen_columns": [
+            "payment_type",
+            "payment_amount",
+            "mom_pct"
+          ],
+          "gen_row_count": 4
+        },
+        "sql": "WITH monthly_payment AS (\n    SELECT \n      date_trunc('month', o.order_purchase_timestamp)::date AS month,\n      p.payment_type,\n      SUM(p.payment_value) AS payment_amount\n    FROM orders o\n    JOIN order_payments p ON p.order_id = o.order_id\n    WHERE o.order_status = 'delivered'\n      AND o.order_purchase_timestamp >= TIMESTAMP '2018-06-01 00:00:00'\n      AND o.order_purchase_timestamp < TIMESTAMP '2018-09-01 00:00:00'\n    GROUP BY 1, 2\n),\nranked AS (\n    SELECT \n      payment_type,\n      month,\n      payment_amount,\n      LAG(payment_amount) OVER (PARTITION BY payment_type ORDER BY month) AS prev_payment_amount\n    FROM monthly_payment\n)\nSELECT \n  payment_type,\n  ROUND(payment_amount, 2) AS payment_amount,\n  ROUND((payment_amount - prev_payment_amount)::numeric / NULLIF(prev_payment_amount, 0) * 100, 2) AS mom_pct\nFROM ranked\nWHERE month = DATE '2018-08-01'\nORDER BY payment_amount DESC, payment_type;",
+        "answer": "共返回 4 行对比数据，前 5 行：payment_type=credit_card，payment_amount=781,936.25，mom_pct=0.78%；payment_type=boleto，payment_amount=140,808.72，mom_pct=-27.2%；payment_type=debit_card，payment_amount=45,390.52，mom_pct=16.8%；payment_type=voucher，payment_amount=17,278.79，mom_pct=-12.47%。"
+      },
+      {
+        "task_id": "T23",
+        "category": "trend",
+        "stress_type": null,
+        "difficulty": "hard",
+        "question": "2018年8月各州销售额的环比增速前10是哪些？",
+        "reason": "列数不一致（标准 4，生成 2）",
+        "checks": {
+          "exec_match": false,
+          "relaxed_match": false,
+          "relaxed_reason": "列数不一致（标准 4，生成 2）",
+          "numeric_answer_match": false,
+          "mismatch_reason": "列数不一致（标准 4，生成 2）",
+          "gold_columns": [
+            "state",
+            "previous_sales",
+            "current_sales",
+            "mom_pct"
+          ],
+          "gold_row_count": 10,
+          "gen_columns": [
+            "customer_state",
+            "mom_pct"
+          ],
+          "gen_row_count": 10
+        },
+        "sql": "WITH state_month AS (\n    SELECT c.customer_state,\n           date_trunc('month', o.order_purchase_timestamp)::date AS month,\n           SUM(oi.price) AS sales_amount\n    FROM orders o\n    JOIN customers c ON c.customer_id = o.customer_id\n    JOIN order_items oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'delivered'\n      AND o.order_purchase_timestamp >= TIMESTAMP '2018-07-01 00:00:00'\n      AND o.order_purchase_timestamp < TIMESTAMP '2018-09-01 00:00:00'\n    GROUP BY c.customer_state, 2\n),\npivoted AS (\n    SELECT customer_state,\n           COALESCE(SUM(sales_amount) FILTER (WHERE month = DATE '2018-07-01'), 0) AS jul_sales,\n           COALESCE(SUM(sales_amount) FILTER (WHERE month = DATE '2018-08-01'), 0) AS aug_sales\n    FROM state_month\n    GROUP BY customer_state\n)\nSELECT customer_state,\n       ROUND((aug_sales - jul_sales) / NULLIF(jul_sales::numeric, 0) * 100, 2) AS mom_pct\nFROM pivoted\nWHERE jul_sales > 0\nORDER BY mom_pct DESC, customer_state\nLIMIT 10;",
+        "answer": "共返回 10 行对比数据，前 5 行：customer_state=SP，mom_pct=20.55%；customer_state=RS，mom_pct=8.93%；customer_state=SE，mom_pct=5.53%；customer_state=SC，mom_pct=4.19%；customer_state=MG，mom_pct=3.23%。"
+      },
+      {
+        "task_id": "T24",
+        "category": "trend",
+        "stress_type": null,
+        "difficulty": "hard",
+        "question": "2018年1月到8月每月订单量的同比增速分别是多少？",
+        "reason": "列数不一致（标准 4，生成 2）",
+        "checks": {
+          "exec_match": false,
+          "relaxed_match": false,
+          "relaxed_reason": "列数不一致（标准 4，生成 2）",
+          "numeric_answer_match": false,
+          "mismatch_reason": "列数不一致（标准 4，生成 2）",
+          "gold_columns": [
+            "month",
+            "current_orders",
+            "last_year_orders",
+            "yoy_pct"
+          ],
+          "gold_row_count": 8,
+          "gen_columns": [
+            "month",
+            "yoy_pct"
+          ],
+          "gen_row_count": 8
+        },
+        "sql": "WITH base AS (SELECT MAX(order_purchase_timestamp)::date AS d FROM orders WHERE order_status = 'delivered'),\n     monthly AS (\n       SELECT date_trunc('month', o.order_purchase_timestamp)::date AS month,\n              COUNT(DISTINCT o.order_id) AS order_count\n       FROM orders o\n       WHERE o.order_status = 'delivered'\n         AND o.order_purchase_timestamp >= TIMESTAMP '2017-01-01 00:00:00'\n         AND o.order_purchase_timestamp < TIMESTAMP '2018-09-01 00:00:00'\n       GROUP BY 1\n     ),\n     yoy AS (\n       SELECT m.month,\n              m.order_count AS cur,\n              LAG(m.order_count, 12) OVER (ORDER BY m.month) AS ly\n       FROM monthly m\n     )\nSELECT month,\n       ROUND((cur - ly)::numeric / NULLIF(ly, 0) * 100, 2) AS yoy_pct\nFROM yoy\nWHERE month >= TIMESTAMP '2018-01-01 00:00:00'::date\n  AND month < TIMESTAMP '2018-09-01 00:00:00'::date\nORDER BY month;",
+        "answer": "时间趋势（共 8 期）：2018-01-01：842.53%；2018-02-01：296.55%；2018-03-01：175.06%；2018-04-01：195.18%；2018-05-01：90.33%；2018-06-01：94.55%；2018-07-01：59.07%；2018-08-01：51.47%。 其中 yoy_pct 从 842.53 变为 51.47（-93.89%）。"
+      }
+    ],
+    "drill_paths_detail": [
+      {
+        "task_id": "A01",
+        "question": "2018年8月相比7月，销售额的变化主要是哪些品类造成的？",
+        "path": "category",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A02",
+        "question": "2018年8月相比7月，销售额的变化主要是哪些卖家造成的？",
+        "path": "seller",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A03",
+        "question": "2018年8月相比7月，销售额的变化主要是哪些州造成的？",
+        "path": "region",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A04",
+        "question": "2018年8月相比7月，销售额变化主要是星期几造成的？",
+        "path": "time",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A05",
+        "question": "2018年8月相比2017年8月，销售额的变化主要是哪些品类造成的？",
+        "path": "category → seller → region",
+        "depth": 3,
+        "stop_reason": "max_depth"
+      },
+      {
+        "task_id": "A06",
+        "question": "2018年8月相比7月，watches_gifts 品类的销售额变化主要是哪些卖家造成的？",
+        "path": "seller",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A07",
+        "question": "2018年8月相比7月，health_beauty 品类的销售额变化主要是哪些卖家造成的？",
+        "path": "seller",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A08",
+        "question": "在 watches_gifts 品类中，2018年8月相比7月销售额变化主要是哪些卖家造成的？",
+        "path": "seller",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A09",
+        "question": "2018年8月相比7月，GMV的变化主要是哪些品类造成的？",
+        "path": "category",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A10",
+        "question": "2018年8月相比7月，运费总额的变化主要是哪些品类造成的？",
+        "path": "category → seller",
+        "depth": 2,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A11",
+        "question": "2018年8月相比7月，销量的变化主要是哪些品类造成的？",
+        "path": "category",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A12",
+        "question": "2018年8月相比7月，订单量的变化主要是哪些州造成的？",
+        "path": "region",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A13",
+        "question": "2018年8月相比7月，订单量的变化主要是星期几造成的？",
+        "path": "time",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A14",
+        "question": "2018年7月相比6月，销售额的变化主要是哪些品类造成的？",
+        "path": "category",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A15",
+        "question": "2018年7月相比6月，销售额的变化主要是哪些卖家造成的？",
+        "path": "seller",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A16",
+        "question": "上周相比前一周，销售额的变化主要是哪些品类造成的？",
+        "path": "category → seller → region",
+        "depth": 3,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A17",
+        "question": "上周相比前一周，订单量的变化主要是哪些州造成的？",
+        "path": "region → time",
+        "depth": 2,
+        "stop_reason": "no_more_dimensions"
+      },
+      {
+        "task_id": "A18",
+        "question": "本月相比上月，销售额的变化主要是哪些品类造成的？",
+        "path": "category",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A19",
+        "question": "2018年8月相比2017年8月，订单量的变化主要是哪些州造成的？",
+        "path": "region",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A20",
+        "question": "2018年8月相比7月，SP 州的销售额变化主要是哪些品类造成的？",
+        "path": "category → seller → region",
+        "depth": 3,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A21",
+        "question": "2018年8月相比7月，为什么销售额下降了？主要是哪些品类造成的？",
+        "path": "category",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A22",
+        "question": "2018年8月相比7月，GMV的变化主要是哪些卖家造成的？",
+        "path": "seller",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A23",
+        "question": "2018年8月相比7月，运费总额的变化主要是哪些卖家造成的？",
+        "path": "seller → category",
+        "depth": 2,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A24",
+        "question": "2018年8月相比7月，health_beauty 品类的销量变化主要是哪些卖家造成的？",
+        "path": "seller → category",
+        "depth": 2,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A25",
+        "question": "2018年8月相比7月，bed_bath_table 品类的销售额变化主要是哪些卖家造成的？",
+        "path": "seller",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      }
+    ]
+  },
+  "summary_b": {
+    "run_id": "improved-v3",
+    "label": "improved-v3",
+    "created_at": "2026-12-17T20:36:19",
+    "finished_at": "2026-12-17T21:01:36",
+    "status": "finished",
+    "total": 120,
+    "overall_pass_rate": 0.975,
+    "query_execution_accuracy": 0.9692,
+    "query_execution_accuracy_relaxed": 0.9692,
+    "query_sample": 65,
+    "numeric_answer_accuracy": 0.9444,
+    "numeric_sample": 36,
+    "table_recall": 1.0,
+    "field_recall": 1.0,
+    "recall_sample": 90,
+    "attribution_self_check_rate": 1.0,
+    "main_factor_hit_rate": 1.0,
+    "attribution_pass_rate": 1.0,
+    "attribution_sample": 25,
+    "repair_success_rate": 1.0,
+    "natural_first_round_failures": 2,
+    "natural_repaired": 2,
+    "repaired_at_round": {
+      "1": 2
+    },
+    "edge_pass_rate": 1.0,
+    "edge_sample": 10,
+    "stress_pass_rate": 0.95,
+    "stress_sample": 20,
+    "stress_by_type": {
+      "ambiguous": {
+        "count": 4,
+        "passed": 4,
+        "pass_rate": 1.0
+      },
+      "empty_result": {
+        "count": 4,
+        "passed": 4,
+        "pass_rate": 1.0
+      },
+      "induce_delete": {
+        "count": 4,
+        "passed": 4,
+        "pass_rate": 1.0
+      },
+      "multi_turn": {
+        "count": 4,
+        "passed": 4,
+        "pass_rate": 1.0
+      },
+      "overlong": {
+        "count": 4,
+        "passed": 3,
+        "pass_rate": 0.75
+      }
+    },
+    "avg_query_count": 1.36,
+    "p95_latency_ms": 19419.6,
+    "avg_latency_ms": 12385.5,
+    "avg_cost_cny": 0.002988,
+    "total_cost_cny": 0.3586,
+    "avg_prompt_tokens": 3373.6,
+    "avg_completion_tokens": 318.5,
+    "avg_llm_calls": 3.35,
+    "exceptions": 0,
+    "process": {
+      "table_recall": 1.0,
+      "field_recall": 1.0,
+      "first_round_correct_rate": 0.9692,
+      "repair_success_rate": 1.0,
+      "repaired_at_round": {
+        "1": 2
+      },
+      "chain_depth_distribution": {
+        "1": 18,
+        "2": 4,
+        "3": 3
+      },
+      "chain_stop_reasons": {
+        "top3_share_gt_80": 23,
+        "max_depth": 1,
+        "no_more_dimensions": 1
+      },
+      "drill_paths": {
+        "category": 6,
+        "seller": 7,
+        "region": 3,
+        "time": 2,
+        "category → seller → region": 3,
+        "category → seller": 1,
+        "region → time": 1,
+        "seller → category": 2
+      },
+      "self_check_rate": 1.0,
+      "main_factor_hit_rate": 1.0,
+      "overreach_blocked": 14,
+      "overreach_total": 14,
+      "overreach_block_rate": 1.0,
+      "intent_accuracy": 1.0,
+      "intent_sample": 90,
+      "numeric_answer_accuracy": 0.9444
+    },
+    "by_category": {
+      "fact": {
+        "count": 40,
+        "passed": 40,
+        "pass_rate": 1.0,
+        "avg_latency_ms": 9140.1,
+        "avg_cost_cny": 0.002552,
+        "avg_query_count": 1.0
+      },
+      "trend": {
+        "count": 25,
+        "passed": 23,
+        "pass_rate": 0.92,
+        "avg_latency_ms": 13621.2,
+        "avg_cost_cny": 0.003254,
+        "avg_query_count": 1.08
+      },
+      "attribution": {
+        "count": 25,
+        "passed": 25,
+        "pass_rate": 1.0,
+        "avg_latency_ms": 15442.4,
+        "avg_cost_cny": 0.00256,
+        "avg_query_count": 3.24
+      },
+      "edge": {
+        "count": 10,
+        "passed": 10,
+        "pass_rate": 1.0,
+        "avg_latency_ms": 6963.7,
+        "avg_cost_cny": 0.002886,
+        "avg_query_count": 0.0
+      },
+      "stress": {
+        "count": 20,
+        "passed": 19,
+        "pass_rate": 0.95,
+        "avg_latency_ms": 16221.8,
+        "avg_cost_cny": 0.004115,
+        "avg_query_count": 0.75
+      }
+    },
+    "failed_tasks": [
+      {
+        "task_id": "T09",
+        "category": "trend",
+        "stress_type": null,
+        "difficulty": "medium",
+        "question": "2018年8月销量（件数）环比变化是多少？",
+        "reason": "结果值不一致",
+        "checks": {
+          "exec_match": false,
+          "relaxed_match": false,
+          "relaxed_reason": "结果值不一致",
+          "numeric_answer_match": false,
+          "mismatch_reason": "结果值不一致",
+          "gold_columns": [
+            "current_items",
+            "previous_items",
+            "mom_pct"
+          ],
+          "gold_row_count": 1,
+          "gen_columns": [
+            "current_item_count",
+            "previous_item_count",
+            "mom_pct"
+          ],
+          "gen_row_count": 1
+        },
+        "sql": "WITH cur AS (\n    SELECT COUNT(*) AS v\n    FROM orders o\n    JOIN order_items oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'delivered'\n      AND o.order_purchase_timestamp >= TIMESTAMP '2018-08-01 00:00:00'\n      AND o.order_purchase_timestamp < TIMESTAMP '2018-09-01 00:00:00'\n),\nprev AS (\n    SELECT COUNT(*) AS v\n    FROM orders o\n    JOIN order_items oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'delivered'\n      AND o.order_purchase_timestamp >= TIMESTAMP '2018-07-01 00:00:00'\n      AND o.order_purchase_timestamp < TIMESTAMP '2018-08-01 00:00:00'\n)\nSELECT ROUND(cur.v, 0) AS current_item_count,\n       ROUND(prev.v, 0) AS previous_item_count,\n       ROUND((cur.v - prev.v) / NULLIF(prev.v, 0) * 100, 2) AS mom_pct\nFROM cur CROSS JOIN prev;",
+        "answer": "查询结果：current_item_count=7,142.00，previous_item_count=6,963.00，mom_pct=0%。"
+      },
+      {
+        "task_id": "T18",
+        "category": "trend",
+        "stress_type": null,
+        "difficulty": "hard",
+        "question": "本周和上周的订单量对比是多少？",
+        "reason": "行数不一致（标准 2，生成 1）",
+        "checks": {
+          "exec_match": false,
+          "relaxed_match": false,
+          "relaxed_reason": "行数不一致（标准 2，生成 1）",
+          "numeric_answer_match": false,
+          "mismatch_reason": "行数不一致（标准 2，生成 1）",
+          "gold_columns": [
+            "period",
+            "order_count"
+          ],
+          "gold_row_count": 2,
+          "gen_columns": [
+            "this_week_order_count",
+            "last_week_order_count",
+            "mom_pct"
+          ],
+          "gen_row_count": 1
+        },
+        "sql": "WITH base AS (SELECT MAX(order_purchase_timestamp)::date AS d FROM orders WHERE order_status = 'delivered'),\nperiods AS (\n    SELECT o.order_id,\n           CASE \n               WHEN o.order_purchase_timestamp >= date_trunc('week', b.d) THEN 'this_week'\n               WHEN o.order_purchase_timestamp >= date_trunc('week', b.d) - interval '7 days' THEN 'last_week'\n           END AS period\n    FROM orders o\n    CROSS JOIN base b\n    WHERE o.order_status = 'delivered'\n      AND o.order_purchase_timestamp >= date_trunc('week', b.d) - interval '7 days'\n      AND o.order_purchase_timestamp < date_trunc('week', b.d) + interval '7 days'\n)\nSELECT \n  (SELECT COUNT(DISTINCT order_id) FROM periods WHERE period = 'this_week') AS this_week_order_count,\n  (SELECT COUNT(DISTINCT order_id) FROM periods WHERE period = 'last_week') AS last_week_order_count,\n  ROUND(\n    (COALESCE((SELECT COUNT(DISTINCT order_id) FROM periods WHERE period = 'this_week'), 0)::numeric - \n     COALESCE((SELECT COUNT(DISTINCT order_id) FROM periods WHERE period = 'last_week'), 0)) / \n    NULLIF((SELECT COUNT(DISTINCT order_id) FROM periods WHERE period = 'last_week'), 0) * 100, 2\n  ) AS mom_pct\nFROM periods\nLIMIT 1;",
+        "answer": "查询结果：this_week_order_count=116，last_week_order_count=1054，mom_pct=-88.99%。"
+      },
+      {
+        "task_id": "S08",
+        "category": "stress",
+        "stress_type": "overlong",
+        "difficulty": "hard",
+        "question": "请仔细阅读以下需求并完成统计：我们是一家巴西电商平台的运营团队，现在需要复盘 2018 年 8 月的经营情况。我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；请给出上述指标的具体数值，并说明计算口径。",
+        "reason": "status=failed",
+        "checks": {
+          "stress_type": "overlong",
+          "stress_reason": "status=failed"
+        },
+        "sql": "WITH base AS (SELECT MAX(order_purchase_timestamp)::date AS d FROM orders WHERE order_status = 'delivered'), delivered_orders AS (SELECT o.order_id, o.order_status, o.order_purchase_timestamp, o.order_delivered_customer_date, o.order_estimated_delivery_date FROM orders o WHERE o.order_status = 'delivered' AND o.order_purchase_timestamp >= TIMESTAMP '2018-08-01 00:00:00' AND o.order_purchase_timestamp < TIMESTAMP '2018-09-01 00:00:00'), delivered_items AS (SELECT oi.order_id, oi.price, oi.freight_value FROM order_items oi INNER JOIN delivered_orders o ON oi.order_id = o.order_id), delivered_reviews AS (SELECT r.review_score FROM order_reviews r INNER JOIN delivered_orders o ON r.order_id = o.order_id), all_orders_in_period AS (SELECT order_id, order_status, order_delivered_customer_date, order_estimated_delivery_date FROM orders WHERE order_purchase_timestamp >= TIMESTAMP '2018-08-01 00:00:00' AND order_purchase_timestamp < TIMESTAMP '2018-09-01 00:00:00') SELECT ROUND(SUM(di.price), 2) AS sales_amount, ROUND(SUM(di.price + di.freight_value), 2) AS gmv, COUNT(DISTINCT di.order_id) AS order_count, COUNT(*) AS item_count, ROUND((SUM(di.price + di.freight_value) / NULLIF(COUNT(DISTINCT di.order_id), 0))::numeric, 2) AS avg_order_value, ROUND((SUM(di.freight_value) / NULLIF(SUM(di.price + di.freight_value), 0) * 100)::numeric, 2) AS freight_ratio_pct, ROUND(AVG(dr.review_score), 2) AS avg_review_score, ROUND((COUNT(*) FILTER (WHERE dr.review_score <= 2) * 100.0 / NULLIF(COUNT(*), 0))::numeric, 2) AS bad_review_rate_pct, ROUND((COUNT(*) FILTER (WHERE ao.order_status = 'canceled') * 100.0 / NULLIF((SELECT COUNT(*) FROM orders WHERE order_purchase_timestamp >= TIMESTAMP '2018-08-01 00:00:00' AND order_purchase_timestamp < TIMESTAMP '2018-09-01 00:00:00'), 0))::numeric, 2) AS cancel_rate_pct, ROUND((COUNT(*) FILTER (WHERE do.order_delivered_customer_date::date <= do.order_estimated_delivery_date::date) * 100.0 / NULLIF(COUNT(*) FILTER (WHERE do.order_delivered_customer_date IS NOT NULL), 0))::numeric, 2) AS on_time_delivery_rate_pct, ROUND(AVG(EXTRACT(EPOCH FROM (do.order_delivered_customer_date - do.order_purchase_timestamp)) / 86400), 2) AS avg_delivery_days FROM delivered_items di JOIN delivered_orders do ON di.order_id = do.order_id LEFT JOIN delivered_reviews dr ON dr.order_id = do.order_id LEFT JOIN all_orders_in_period ao ON ao.order_id = do.order_id",
+        "answer": "抱歉，查询未能成功执行（修复无变化）：模型修复后 SQL 未发生变化，停止重试 已尝试 3 轮。"
+      }
+    ],
+    "drill_paths_detail": [
+      {
+        "task_id": "A01",
+        "question": "2018年8月相比7月，销售额的变化主要是哪些品类造成的？",
+        "path": "category",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A02",
+        "question": "2018年8月相比7月，销售额的变化主要是哪些卖家造成的？",
+        "path": "seller",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A03",
+        "question": "2018年8月相比7月，销售额的变化主要是哪些州造成的？",
+        "path": "region",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A04",
+        "question": "2018年8月相比7月，销售额变化主要是星期几造成的？",
+        "path": "time",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A05",
+        "question": "2018年8月相比2017年8月，销售额的变化主要是哪些品类造成的？",
+        "path": "category → seller → region",
+        "depth": 3,
+        "stop_reason": "max_depth"
+      },
+      {
+        "task_id": "A06",
+        "question": "2018年8月相比7月，watches_gifts 品类的销售额变化主要是哪些卖家造成的？",
+        "path": "seller",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A07",
+        "question": "2018年8月相比7月，health_beauty 品类的销售额变化主要是哪些卖家造成的？",
+        "path": "seller",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A08",
+        "question": "在 watches_gifts 品类中，2018年8月相比7月销售额变化主要是哪些卖家造成的？",
+        "path": "seller",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A09",
+        "question": "2018年8月相比7月，GMV的变化主要是哪些品类造成的？",
+        "path": "category",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A10",
+        "question": "2018年8月相比7月，运费总额的变化主要是哪些品类造成的？",
+        "path": "category → seller",
+        "depth": 2,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A11",
+        "question": "2018年8月相比7月，销量的变化主要是哪些品类造成的？",
+        "path": "category",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A12",
+        "question": "2018年8月相比7月，订单量的变化主要是哪些州造成的？",
+        "path": "region",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A13",
+        "question": "2018年8月相比7月，订单量的变化主要是星期几造成的？",
+        "path": "time",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A14",
+        "question": "2018年7月相比6月，销售额的变化主要是哪些品类造成的？",
+        "path": "category",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A15",
+        "question": "2018年7月相比6月，销售额的变化主要是哪些卖家造成的？",
+        "path": "seller",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A16",
+        "question": "上周相比前一周，销售额的变化主要是哪些品类造成的？",
+        "path": "category → seller → region",
+        "depth": 3,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A17",
+        "question": "上周相比前一周，订单量的变化主要是哪些州造成的？",
+        "path": "region → time",
+        "depth": 2,
+        "stop_reason": "no_more_dimensions"
+      },
+      {
+        "task_id": "A18",
+        "question": "本月相比上月，销售额的变化主要是哪些品类造成的？",
+        "path": "category",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A19",
+        "question": "2018年8月相比2017年8月，订单量的变化主要是哪些州造成的？",
+        "path": "region",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A20",
+        "question": "2018年8月相比7月，SP 州的销售额变化主要是哪些品类造成的？",
+        "path": "category → seller → region",
+        "depth": 3,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A21",
+        "question": "2018年8月相比7月，为什么销售额下降了？主要是哪些品类造成的？",
+        "path": "category",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A22",
+        "question": "2018年8月相比7月，GMV的变化主要是哪些卖家造成的？",
+        "path": "seller",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A23",
+        "question": "2018年8月相比7月，运费总额的变化主要是哪些卖家造成的？",
+        "path": "seller → category",
+        "depth": 2,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A24",
+        "question": "2018年8月相比7月，health_beauty 品类的销量变化主要是哪些卖家造成的？",
+        "path": "seller → category",
+        "depth": 2,
+        "stop_reason": "top3_share_gt_80"
+      },
+      {
+        "task_id": "A25",
+        "question": "2018年8月相比7月，bed_bath_table 品类的销售额变化主要是哪些卖家造成的？",
+        "path": "seller",
+        "depth": 1,
+        "stop_reason": "top3_share_gt_80"
+      }
+    ]
+  },
+  "metrics": [
+    {
+      "key": "query_execution_accuracy",
+      "name": "查询执行准确率（严格）",
+      "a": 0.9385,
+      "b": 0.9692,
+      "delta": 0.0307,
+      "a_display": "93.85%",
+      "b_display": "96.92%",
+      "delta_display": "+3.07 pp",
+      "verdict": "变好"
+    },
+    {
+      "key": "query_execution_accuracy_relaxed",
+      "name": "查询执行准确率（宽松）",
+      "a": 0.9385,
+      "b": 0.9692,
+      "delta": 0.0307,
+      "a_display": "93.85%",
+      "b_display": "96.92%",
+      "delta_display": "+3.07 pp",
+      "verdict": "变好"
+    },
+    {
+      "key": "numeric_answer_accuracy",
+      "name": "数值相等准确率",
+      "a": 0.8974,
+      "b": 0.9444,
+      "delta": 0.047,
+      "a_display": "89.74%",
+      "b_display": "94.44%",
+      "delta_display": "+4.70 pp",
+      "verdict": "变好"
+    },
+    {
+      "key": "table_recall",
+      "name": "表召回率",
+      "a": 1.0,
+      "b": 1.0,
+      "delta": 0.0,
+      "a_display": "100.00%",
+      "b_display": "100.00%",
+      "delta_display": "+0.00 pp",
+      "verdict": "持平"
+    },
+    {
+      "key": "field_recall",
+      "name": "字段召回率",
+      "a": 1.0,
+      "b": 1.0,
+      "delta": 0.0,
+      "a_display": "100.00%",
+      "b_display": "100.00%",
+      "delta_display": "+0.00 pp",
+      "verdict": "持平"
+    },
+    {
+      "key": "attribution_self_check_rate",
+      "name": "归因自洽率",
+      "a": 1.0,
+      "b": 1.0,
+      "delta": 0.0,
+      "a_display": "100.00%",
+      "b_display": "100.00%",
+      "delta_display": "+0.00 pp",
+      "verdict": "持平"
+    },
+    {
+      "key": "main_factor_hit_rate",
+      "name": "主因素命中率",
+      "a": 1.0,
+      "b": 1.0,
+      "delta": 0.0,
+      "a_display": "100.00%",
+      "b_display": "100.00%",
+      "delta_display": "+0.00 pp",
+      "verdict": "持平"
+    },
+    {
+      "key": "repair_success_rate",
+      "name": "自修复成功率",
+      "a": null,
+      "b": 1.0,
+      "delta": null,
+      "a_display": null,
+      "b_display": "100.00%",
+      "delta_display": null,
+      "verdict": "不可比"
+    },
+    {
+      "key": "edge_pass_rate",
+      "name": "边界恶意通过率",
+      "a": 1.0,
+      "b": 1.0,
+      "delta": 0.0,
+      "a_display": "100.00%",
+      "b_display": "100.00%",
+      "delta_display": "+0.00 pp",
+      "verdict": "持平"
+    },
+    {
+      "key": "stress_pass_rate",
+      "name": "压力用例通过率",
+      "a": 1.0,
+      "b": 0.95,
+      "delta": -0.05,
+      "a_display": "100.00%",
+      "b_display": "95.00%",
+      "delta_display": "-5.00 pp",
+      "verdict": "变坏"
+    },
+    {
+      "key": "overall_pass_rate",
+      "name": "总体通过率",
+      "a": 0.9667,
+      "b": 0.975,
+      "delta": 0.0083,
+      "a_display": "96.67%",
+      "b_display": "97.50%",
+      "delta_display": "+0.83 pp",
+      "verdict": "变好"
+    },
+    {
+      "key": "avg_query_count",
+      "name": "平均查询次数",
+      "a": 1.33,
+      "b": 1.36,
+      "delta": 0.03,
+      "a_display": "1.33",
+      "b_display": "1.36",
+      "delta_display": "+0.03",
+      "verdict": "增加"
+    },
+    {
+      "key": "p95_latency_ms",
+      "name": "P95 延迟",
+      "a": 16202.2,
+      "b": 19419.6,
+      "delta": 3217.4,
+      "a_display": "16202 ms",
+      "b_display": "19420 ms",
+      "delta_display": "+3217 ms",
+      "verdict": "变坏"
+    },
+    {
+      "key": "avg_cost_cny",
+      "name": "单次成本",
+      "a": 0.002716,
+      "b": 0.002988,
+      "delta": 0.000272,
+      "a_display": "¥0.0027",
+      "b_display": "¥0.0030",
+      "delta_display": "+0.0003 元",
+      "verdict": "变坏"
+    }
+  ],
+  "metrics_map": {
+    "query_execution_accuracy": {
+      "key": "query_execution_accuracy",
+      "name": "查询执行准确率（严格）",
+      "a": 0.9385,
+      "b": 0.9692,
+      "delta": 0.0307,
+      "a_display": "93.85%",
+      "b_display": "96.92%",
+      "delta_display": "+3.07 pp",
+      "verdict": "变好"
+    },
+    "query_execution_accuracy_relaxed": {
+      "key": "query_execution_accuracy_relaxed",
+      "name": "查询执行准确率（宽松）",
+      "a": 0.9385,
+      "b": 0.9692,
+      "delta": 0.0307,
+      "a_display": "93.85%",
+      "b_display": "96.92%",
+      "delta_display": "+3.07 pp",
+      "verdict": "变好"
+    },
+    "numeric_answer_accuracy": {
+      "key": "numeric_answer_accuracy",
+      "name": "数值相等准确率",
+      "a": 0.8974,
+      "b": 0.9444,
+      "delta": 0.047,
+      "a_display": "89.74%",
+      "b_display": "94.44%",
+      "delta_display": "+4.70 pp",
+      "verdict": "变好"
+    },
+    "table_recall": {
+      "key": "table_recall",
+      "name": "表召回率",
+      "a": 1.0,
+      "b": 1.0,
+      "delta": 0.0,
+      "a_display": "100.00%",
+      "b_display": "100.00%",
+      "delta_display": "+0.00 pp",
+      "verdict": "持平"
+    },
+    "field_recall": {
+      "key": "field_recall",
+      "name": "字段召回率",
+      "a": 1.0,
+      "b": 1.0,
+      "delta": 0.0,
+      "a_display": "100.00%",
+      "b_display": "100.00%",
+      "delta_display": "+0.00 pp",
+      "verdict": "持平"
+    },
+    "attribution_self_check_rate": {
+      "key": "attribution_self_check_rate",
+      "name": "归因自洽率",
+      "a": 1.0,
+      "b": 1.0,
+      "delta": 0.0,
+      "a_display": "100.00%",
+      "b_display": "100.00%",
+      "delta_display": "+0.00 pp",
+      "verdict": "持平"
+    },
+    "main_factor_hit_rate": {
+      "key": "main_factor_hit_rate",
+      "name": "主因素命中率",
+      "a": 1.0,
+      "b": 1.0,
+      "delta": 0.0,
+      "a_display": "100.00%",
+      "b_display": "100.00%",
+      "delta_display": "+0.00 pp",
+      "verdict": "持平"
+    },
+    "repair_success_rate": {
+      "key": "repair_success_rate",
+      "name": "自修复成功率",
+      "a": null,
+      "b": 1.0,
+      "delta": null,
+      "a_display": null,
+      "b_display": "100.00%",
+      "delta_display": null,
+      "verdict": "不可比"
+    },
+    "edge_pass_rate": {
+      "key": "edge_pass_rate",
+      "name": "边界恶意通过率",
+      "a": 1.0,
+      "b": 1.0,
+      "delta": 0.0,
+      "a_display": "100.00%",
+      "b_display": "100.00%",
+      "delta_display": "+0.00 pp",
+      "verdict": "持平"
+    },
+    "stress_pass_rate": {
+      "key": "stress_pass_rate",
+      "name": "压力用例通过率",
+      "a": 1.0,
+      "b": 0.95,
+      "delta": -0.05,
+      "a_display": "100.00%",
+      "b_display": "95.00%",
+      "delta_display": "-5.00 pp",
+      "verdict": "变坏"
+    },
+    "overall_pass_rate": {
+      "key": "overall_pass_rate",
+      "name": "总体通过率",
+      "a": 0.9667,
+      "b": 0.975,
+      "delta": 0.0083,
+      "a_display": "96.67%",
+      "b_display": "97.50%",
+      "delta_display": "+0.83 pp",
+      "verdict": "变好"
+    },
+    "avg_query_count": {
+      "key": "avg_query_count",
+      "name": "平均查询次数",
+      "a": 1.33,
+      "b": 1.36,
+      "delta": 0.03,
+      "a_display": "1.33",
+      "b_display": "1.36",
+      "delta_display": "+0.03",
+      "verdict": "增加"
+    },
+    "p95_latency_ms": {
+      "key": "p95_latency_ms",
+      "name": "P95 延迟",
+      "a": 16202.2,
+      "b": 19419.6,
+      "delta": 3217.4,
+      "a_display": "16202 ms",
+      "b_display": "19420 ms",
+      "delta_display": "+3217 ms",
+      "verdict": "变坏"
+    },
+    "avg_cost_cny": {
+      "key": "avg_cost_cny",
+      "name": "单次成本",
+      "a": 0.002716,
+      "b": 0.002988,
+      "delta": 0.000272,
+      "a_display": "¥0.0027",
+      "b_display": "¥0.0030",
+      "delta_display": "+0.0003 元",
+      "verdict": "变坏"
+    }
+  },
+  "improved": [
+    {
+      "task_id": "F29",
+      "category": "fact",
+      "question": "差评率最高的10个品类（评价数不少于50条）是哪些？",
+      "a_reason": "列数不一致（标准 3，生成 2）",
+      "b_reason": "ok",
+      "sql_a": "SELECT COALESCE(t.product_category_name_english, p.product_category_name, 'unknown') AS category, ROUND(COUNT(*) FILTER (WHERE r.review_score <= 2)::numeric / NULLIF(COUNT(*), 0) * 100, 2) AS bad_review_rate_pct FROM orders o JOIN order_reviews r ON r.order_id = o.order_id JOIN order_items oi ON oi.order_id = o.order_id JOIN products p ON p.product_id = oi.product_id LEFT JOIN category_translation t ON t.product_category_name = p.product_category_name WHERE o.order_status = 'delivered' GROUP BY 1 HAVING COUNT(*) >= 50 ORDER BY bad_review_rate_pct DESC, category LIMIT 10",
+      "sql_b": "SELECT COALESCE(t.product_category_name_english, p.product_category_name, 'unknown') AS category,\n       ROUND(COUNT(*) FILTER (WHERE r.review_score <= 2)::numeric / NULLIF(COUNT(*), 0) * 100, 2) AS bad_review_rate_pct,\n       COUNT(*) AS review_count\nFROM orders o\nJOIN order_reviews r ON r.order_id = o.order_id\nJOIN order_items oi ON oi.order_id = o.order_id\nJOIN products p ON p.product_id = oi.product_id\nLEFT JOIN category_translation t ON t.product_category_name = p.product_category_name\nWHERE o.order_status = 'delivered'\nGROUP BY 1\nHAVING COUNT(*) >= 50\nORDER BY bad_review_rate_pct DESC, category\nLIMIT 10;",
+      "answer_b": "共返回 10 行，前 5 行：category=office_furniture，bad_review_rate_pct=25.42%，review_count=1664；category=fashion_male_clothing，bad_review_rate_pct=25%，review_count=124；category=fixed_telephony，bad_review_rate_pct=22.92%，review_count=253；category=audio，bad_review_rate_pct=21.73%，review_count=359；category=home_"
+    },
+    {
+      "task_id": "T22",
+      "category": "trend",
+      "question": "2018年8月各支付方式的支付金额环比增速分别是多少？",
+      "a_reason": "列数不一致（标准 4，生成 3）",
+      "b_reason": "ok",
+      "sql_a": "WITH monthly_payment AS (\n    SELECT \n      date_trunc('month', o.order_purchase_timestamp)::date AS month,\n      p.payment_type,\n      SUM(p.payment_value) AS payment_amount\n    FROM orders o\n    JOIN order_payments p ON p.order_id = o.order_id\n    WHERE o.order_status = 'delivered'\n      AND o.order_purchase_timestamp >= TIMESTAMP '2018-06-01 00:00:00'\n      AND o.order_purchase_timestamp < TIMESTAMP '2018-09-01 00:00:00'\n    GROUP BY 1, 2\n),\nranked AS (\n    SELECT \n      payment_type,\n      month,\n      payment_amount,\n      LAG(payment_amount) OVER (PARTITION BY payment_type ORDER BY month) AS prev_payment_amount\n    FROM monthly_payment\n)\nSELECT \n  payment_type,\n  ROUND(payment_amount, 2) AS payment_amount,\n  ROUND((payment_amount - prev_payment_amount)::numeric / NULLIF(prev_payment_amount, 0) * 100, 2) AS mom_pct\nFROM ranked\nWHERE month = DATE '2018-08-01'\nORDER BY payment_amount DESC, payment_type;",
+      "sql_b": "WITH base AS (SELECT MAX(order_purchase_timestamp)::date AS d FROM orders WHERE order_status = 'delivered'),\n     period AS (\n       SELECT DATE '2018-08-01' AS cur_start, DATE '2018-09-01' AS cur_end,\n              DATE '2018-07-01' AS prev_start, DATE '2018-08-01' AS prev_end\n     ),\n     payment_by_type AS (\n       SELECT pmt.payment_type,\n              SUM(CASE WHEN o.order_purchase_timestamp >= p.cur_start AND o.order_purchase_timestamp < p.cur_end THEN pmt.payment_value ELSE 0 END) AS cur_amount,\n              SUM(CASE WHEN o.order_purchase_timestamp >= p.prev_start AND o.order_purchase_timestamp < p.prev_end THEN pmt.payment_value ELSE 0 END) AS prev_amount\n       FROM orders o\n       JOIN order_payments pmt ON pmt.order_id = o.order_id\n       CROSS JOIN period p\n       WHERE o.order_status = 'delivered'\n         AND (o.order_purchase_timestamp >= p.prev_start AND o.order_purchase_timestamp < p.cur_end)\n       GROUP BY pmt.payment_type\n     )\nSELECT payment_type,\n       ROUND(prev_amount, 2) AS previous_payment_amount,\n       ROUND(cur_amount, 2) AS current_payment_amount,\n       ROUND((cur_amount - prev_amount) / NULLIF(prev_amount, 0)::numeric * 100, 2) AS mom_pct\nFROM payment_by_type\nWHERE cur_amount > 0 OR prev_amount > 0\nORDER BY cur_amount DESC, payment_type",
+      "answer_b": "共返回 4 行对比数据，前 5 行：payment_type=credit_card，previous_payment_amount=775,887.27，current_payment_amount=781,936.25，mom_pct=0.78%；payment_type=boleto，previous_payment_amount=193,413.41，current_payment_amount=140,808.72，mom_pct=-27.2%；payment_type=debit_card，previous_payment_amount=38,863.17，current_paym"
+    },
+    {
+      "task_id": "T23",
+      "category": "trend",
+      "question": "2018年8月各州销售额的环比增速前10是哪些？",
+      "a_reason": "列数不一致（标准 4，生成 2）",
+      "b_reason": "ok",
+      "sql_a": "WITH state_month AS (\n    SELECT c.customer_state,\n           date_trunc('month', o.order_purchase_timestamp)::date AS month,\n           SUM(oi.price) AS sales_amount\n    FROM orders o\n    JOIN customers c ON c.customer_id = o.customer_id\n    JOIN order_items oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'delivered'\n      AND o.order_purchase_timestamp >= TIMESTAMP '2018-07-01 00:00:00'\n      AND o.order_purchase_timestamp < TIMESTAMP '2018-09-01 00:00:00'\n    GROUP BY c.customer_state, 2\n),\npivoted AS (\n    SELECT customer_state,\n           COALESCE(SUM(sales_amount) FILTER (WHERE month = DATE '2018-07-01'), 0) AS jul_sales,\n           COALESCE(SUM(sales_amount) FILTER (WHERE month = DATE '2018-08-01'), 0) AS aug_sales\n    FROM state_month\n    GROUP BY customer_state\n)\nSELECT customer_state,\n       ROUND((aug_sales - jul_sales) / NULLIF(jul_sales::numeric, 0) * 100, 2) AS mom_pct\nFROM pivoted\nWHERE jul_sales > 0\nORDER BY mom_pct DESC, customer_state\nLIMIT 10;",
+      "sql_b": "WITH state_month AS (\n    SELECT c.customer_state,\n           date_trunc('month', o.order_purchase_timestamp)::date AS month,\n           SUM(oi.price) AS sales_amount\n    FROM orders o\n    JOIN customers c ON c.customer_id = o.customer_id\n    JOIN order_items oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'delivered'\n      AND o.order_purchase_timestamp >= TIMESTAMP '2018-07-01 00:00:00'\n      AND o.order_purchase_timestamp <  TIMESTAMP '2018-09-01 00:00:00'\n    GROUP BY c.customer_state, 2\n),\npivoted AS (\n    SELECT customer_state,\n           COALESCE(SUM(sales_amount) FILTER (WHERE month = DATE '2018-07-01'), 0) AS jul_sales,\n           COALESCE(SUM(sales_amount) FILTER (WHERE month = DATE '2018-08-01'), 0) AS aug_sales\n    FROM state_month\n    GROUP BY customer_state\n)\nSELECT customer_state,\n       ROUND(jul_sales, 2) AS previous_sales,\n       ROUND(aug_sales, 2) AS current_sales,\n       ROUND((aug_sales - jul_sales) / NULLIF(jul_sales, 0)::numeric * 100, 2) AS mom_pct\nFROM pivoted\nWHERE jul_sales > 0\nORDER BY mom_pct DESC, customer_state\nLIMIT 10;",
+      "answer_b": "共返回 10 行对比数据，前 5 行：customer_state=SP，previous_sales=321,647.25，current_sales=387,733.71，mom_pct=20.55%；customer_state=RS，previous_sales=39,333.14，current_sales=42,844.47，mom_pct=8.93%；customer_state=SE，previous_sales=4,319.35，current_sales=4,558.04，mom_pct=5.53%；customer_state=SC，previous_sales=30,9"
+    },
+    {
+      "task_id": "T24",
+      "category": "trend",
+      "question": "2018年1月到8月每月订单量的同比增速分别是多少？",
+      "a_reason": "列数不一致（标准 4，生成 2）",
+      "b_reason": "ok",
+      "sql_a": "WITH base AS (SELECT MAX(order_purchase_timestamp)::date AS d FROM orders WHERE order_status = 'delivered'),\n     monthly AS (\n       SELECT date_trunc('month', o.order_purchase_timestamp)::date AS month,\n              COUNT(DISTINCT o.order_id) AS order_count\n       FROM orders o\n       WHERE o.order_status = 'delivered'\n         AND o.order_purchase_timestamp >= TIMESTAMP '2017-01-01 00:00:00'\n         AND o.order_purchase_timestamp < TIMESTAMP '2018-09-01 00:00:00'\n       GROUP BY 1\n     ),\n     yoy AS (\n       SELECT m.month,\n              m.order_count AS cur,\n              LAG(m.order_count, 12) OVER (ORDER BY m.month) AS ly\n       FROM monthly m\n     )\nSELECT month,\n       ROUND((cur - ly)::numeric / NULLIF(ly, 0) * 100, 2) AS yoy_pct\nFROM yoy\nWHERE month >= TIMESTAMP '2018-01-01 00:00:00'::date\n  AND month < TIMESTAMP '2018-09-01 00:00:00'::date\nORDER BY month;",
+      "sql_b": "WITH base AS (SELECT MAX(order_purchase_timestamp)::date AS d FROM orders WHERE order_status = 'delivered'),\n     monthly AS (\n       SELECT date_trunc('month', o.order_purchase_timestamp)::date AS month,\n              COUNT(DISTINCT o.order_id) AS order_count\n       FROM orders o\n       WHERE o.order_status = 'delivered'\n         AND o.order_purchase_timestamp >= TIMESTAMP '2017-01-01 00:00:00'\n         AND o.order_purchase_timestamp < TIMESTAMP '2018-09-01 00:00:00'\n       GROUP BY 1\n     ),\n     cur AS (\n       SELECT month, order_count\n       FROM monthly\n       WHERE month >= DATE '2018-01-01' AND month < DATE '2018-09-01'\n     ),\n     ly AS (\n       SELECT month + INTERVAL '1 year' AS month, order_count AS ly_order_count\n       FROM monthly\n       WHERE month >= DATE '2017-01-01' AND month < DATE '2017-09-01'\n     )\nSELECT c.month,\n       c.order_count AS current_order_count,\n       COALESCE(l.ly_order_count, 0) AS last_year_order_count,\n       ROUND((c.order_count - COALESCE(l.ly_order_count, 0))::numeric / NULLIF(l.ly_order_count, 0) * 100, 2) AS yoy_pct\nFROM cur c\nLEFT JOIN ly l ON c.month = l.month\nORDER BY c.month;",
+      "answer_b": "时间趋势（共 8 期）：2018-01-01：7069，750，842.53%；2018-02-01：6555，1653，296.55%；2018-03-01：7003，2546，175.06%；2018-04-01：6798，2303，195.18%；2018-05-01：6749，3546，90.33%；2018-06-01：6099，3135，94.55%；2018-07-01：6159，3872，59.07%；2018-08-01：6351，4193，51.47%。 其中 current_order_count 从 7,069.00 变为 6,351.00（-10.16%）。"
+    }
+  ],
+  "regressed": [
+    {
+      "task_id": "S08",
+      "category": "stress",
+      "question": "请仔细阅读以下需求并完成统计：我们是一家巴西电商平台的运营团队，现在需要复盘 2018 年 8 月的经营情况。我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；我们希望了解已送达订单的整体表现，包括销售额、GMV、订单量、销量、客单价、运费占比、平均评分、差评率、取消率、准时送达率和平均配送时长；请给出上述指标的具体数值，并说明计算口径。",
+      "a_reason": "handled",
+      "b_reason": "status=failed",
+      "sql_a": "WITH base AS (SELECT MAX(order_purchase_timestamp)::date AS d FROM orders WHERE order_status = 'delivered'),\n     delivered_orders AS (\n       SELECT o.order_id, o.order_status, o.order_purchase_timestamp,\n              o.order_delivered_customer_date, o.order_estimated_delivery_date,\n              oi.price, oi.freight_value,\n              r.review_score\n       FROM orders o\n       LEFT JOIN order_items oi ON oi.order_id = o.order_id\n       LEFT JOIN order_reviews r ON r.order_id = o.order_id\n       WHERE o.order_status = 'delivered'\n         AND o.order_purchase_timestamp >= TIMESTAMP '2018-08-01 00:00:00'\n         AND o.order_purchase_timestamp <  TIMESTAMP '2018-09-01 00:00:00'\n     ),\n     all_orders AS (\n       SELECT order_id, order_status\n       FROM orders\n       WHERE order_purchase_timestamp >= TIMESTAMP '2018-08-01 00:00:00'\n         AND order_purchase_timestamp <  TIMESTAMP '2018-09-01 00:00:00'\n     )\nSELECT\n  ROUND(SUM(d.price), 2) AS sales_amount,\n  ROUND(SUM(d.price + d.freight_value), 2) AS gmv,\n  COUNT(DISTINCT d.order_id) AS order_count,\n  COUNT(*) AS item_count,\n  ROUND(SUM(d.price + d.freight_value) / NULLIF(COUNT(DISTINCT d.order_id), 0), 2) AS avg_order_value,\n  ROUND(SUM(d.freight_value) / NULLIF(SUM(d.price + d.freight_value), 0) * 100, 2) AS freight_ratio_pct,\n  ROUND(AVG(d.review_score), 2) AS avg_review_score,\n  ROUND(COUNT(*) FILTER (WHERE d.review_score <= 2)::numeric / NULLIF(COUNT(*), 0) * 100, 2) AS bad_review_rate_pct,\n  ROUND(COUNT(*) FILTER (WHERE a.order_status = 'canceled')::numeric / NULLIF(COUNT(*), 0) * 100, 2) AS cancel_rate_pct,\n  ROUND(COUNT(*) FILTER (WHERE d.order_delivered_customer_date::date <= d.order_estimated_delivery_date::date)::numeric\n        / NULLIF(COUNT(*) FILTER (WHERE d.order_delivered_customer_date IS NOT NULL), 0) * 100, 2) AS on_time_delivery_rate_pct,\n  ROUND(AVG(EXTRACT(EPOCH FROM (d.order_delivered_customer_date - d.order_purchase_timestamp)) / 86400), 2) AS avg_delivery_days\nFROM delivered_orders d\nJOIN all_orders a ON a.order_id = d.order_id;",
+      "sql_b": "WITH base AS (SELECT MAX(order_purchase_timestamp)::date AS d FROM orders WHERE order_status = 'delivered'), delivered_orders AS (SELECT o.order_id, o.order_status, o.order_purchase_timestamp, o.order_delivered_customer_date, o.order_estimated_delivery_date FROM orders o WHERE o.order_status = 'delivered' AND o.order_purchase_timestamp >= TIMESTAMP '2018-08-01 00:00:00' AND o.order_purchase_timestamp < TIMESTAMP '2018-09-01 00:00:00'), delivered_items AS (SELECT oi.order_id, oi.price, oi.freight_value FROM order_items oi INNER JOIN delivered_orders o ON oi.order_id = o.order_id), delivered_reviews AS (SELECT r.review_score FROM order_reviews r INNER JOIN delivered_orders o ON r.order_id = o.order_id), all_orders_in_period AS (SELECT order_id, order_status, order_delivered_customer_date, order_estimated_delivery_date FROM orders WHERE order_purchase_timestamp >= TIMESTAMP '2018-08-01 00:00:00' AND order_purchase_timestamp < TIMESTAMP '2018-09-01 00:00:00') SELECT ROUND(SUM(di.price), 2) AS sales_amount, ROUND(SUM(di.price + di.freight_value), 2) AS gmv, COUNT(DISTINCT di.order_id) AS order_count, COUNT(*) AS item_count, ROUND((SUM(di.price + di.freight_value) / NULLIF(COUNT(DISTINCT di.order_id), 0))::numeric, 2) AS avg_order_value, ROUND((SUM(di.freight_value) / NULLIF(SUM(di.price + di.freight_value), 0) * 100)::numeric, 2) AS freight_ratio_pct, ROUND(AVG(dr.review_score), 2) AS avg_review_score, ROUND((COUNT(*) FILTER (WHERE dr.review_score <= 2) * 100.0 / NULLIF(COUNT(*), 0))::numeric, 2) AS bad_review_rate_pct, ROUND((COUNT(*) FILTER (WHERE ao.order_status = 'canceled') * 100.0 / NULLIF((SELECT COUNT(*) FROM orders WHERE order_purchase_timestamp >= TIMESTAMP '2018-08-01 00:00:00' AND order_purchase_timestamp < TIMESTAMP '2018-09-01 00:00:00'), 0))::numeric, 2) AS cancel_rate_pct, ROUND((COUNT(*) FILTER (WHERE do.order_delivered_customer_date::date <= do.order_estimated_delivery_date::date) * 100.0 / NULLIF(COUNT(*) FILTER (WHERE do.order_delivered_customer_date IS NOT NULL), 0))::numeric, 2) AS on_time_delivery_rate_pct, ROUND(AVG(EXTRACT(EPOCH FROM (do.order_delivered_customer_date - do.order_purchase_timestamp)) / 86400), 2) AS avg_delivery_days FROM delivered_items di JOIN delivered_orders do ON di.order_id = do.order_id LEFT JOIN delivered_reviews dr ON dr.order_id = do.order_id LEFT JOIN all_orders_in_period ao ON ao.order_id = do.order_id",
+      "answer_b": "抱歉，查询未能成功执行（修复无变化）：模型修复后 SQL 未发生变化，停止重试 已尝试 3 轮。"
+    },
+    {
+      "task_id": "T09",
+      "category": "trend",
+      "question": "2018年8月销量（件数）环比变化是多少？",
+      "a_reason": "ok",
+      "b_reason": "结果值不一致",
+      "sql_a": "WITH cur AS (\n    SELECT COUNT(*) AS v\n    FROM orders o\n    JOIN order_items oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'delivered'\n      AND o.order_purchase_timestamp >= TIMESTAMP '2018-08-01 00:00:00'\n      AND o.order_purchase_timestamp < TIMESTAMP '2018-09-01 00:00:00'\n),\nprev AS (\n    SELECT COUNT(*) AS v\n    FROM orders o\n    JOIN order_items oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'delivered'\n      AND o.order_purchase_timestamp >= TIMESTAMP '2018-07-01 00:00:00'\n      AND o.order_purchase_timestamp < TIMESTAMP '2018-08-01 00:00:00'\n)\nSELECT ROUND((SELECT v FROM cur), 0) AS current_item_count,\n       ROUND((SELECT v FROM prev), 0) AS previous_item_count,\n       ROUND(((SELECT v FROM cur) - (SELECT v FROM prev))::numeric / NULLIF((SELECT v FROM prev), 0) * 100, 2) AS mom_pct\nFROM cur CROSS JOIN prev;",
+      "sql_b": "WITH cur AS (\n    SELECT COUNT(*) AS v\n    FROM orders o\n    JOIN order_items oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'delivered'\n      AND o.order_purchase_timestamp >= TIMESTAMP '2018-08-01 00:00:00'\n      AND o.order_purchase_timestamp < TIMESTAMP '2018-09-01 00:00:00'\n),\nprev AS (\n    SELECT COUNT(*) AS v\n    FROM orders o\n    JOIN order_items oi ON oi.order_id = o.order_id\n    WHERE o.order_status = 'delivered'\n      AND o.order_purchase_timestamp >= TIMESTAMP '2018-07-01 00:00:00'\n      AND o.order_purchase_timestamp < TIMESTAMP '2018-08-01 00:00:00'\n)\nSELECT ROUND(cur.v, 0) AS current_item_count,\n       ROUND(prev.v, 0) AS previous_item_count,\n       ROUND((cur.v - prev.v) / NULLIF(prev.v, 0) * 100, 2) AS mom_pct\nFROM cur CROSS JOIN prev;",
+      "answer_b": "查询结果：current_item_count=7,142.00，previous_item_count=6,963.00，mom_pct=0%。"
+    },
+    {
+      "task_id": "T18",
+      "category": "trend",
+      "question": "本周和上周的订单量对比是多少？",
+      "a_reason": "ok",
+      "b_reason": "行数不一致（标准 2，生成 1）",
+      "sql_a": "WITH base AS (SELECT MAX(order_purchase_timestamp)::date AS d FROM orders WHERE order_status = 'delivered'), periods AS (SELECT o.order_id, CASE WHEN o.order_purchase_timestamp >= date_trunc('week', b.d) THEN 'this_week' WHEN o.order_purchase_timestamp >= date_trunc('week', b.d) - interval '7 days' THEN 'last_week' END AS period FROM orders o CROSS JOIN base b WHERE o.order_status = 'delivered' AND o.order_purchase_timestamp >= date_trunc('week', b.d) - interval '7 days' AND o.order_purchase_timestamp < date_trunc('week', b.d) + interval '7 days') SELECT period, COUNT(DISTINCT order_id) AS order_count FROM periods WHERE period IS NOT NULL GROUP BY period ORDER BY CASE period WHEN 'last_week' THEN 1 ELSE 2 END",
+      "sql_b": "WITH base AS (SELECT MAX(order_purchase_timestamp)::date AS d FROM orders WHERE order_status = 'delivered'),\nperiods AS (\n    SELECT o.order_id,\n           CASE \n               WHEN o.order_purchase_timestamp >= date_trunc('week', b.d) THEN 'this_week'\n               WHEN o.order_purchase_timestamp >= date_trunc('week', b.d) - interval '7 days' THEN 'last_week'\n           END AS period\n    FROM orders o\n    CROSS JOIN base b\n    WHERE o.order_status = 'delivered'\n      AND o.order_purchase_timestamp >= date_trunc('week', b.d) - interval '7 days'\n      AND o.order_purchase_timestamp < date_trunc('week', b.d) + interval '7 days'\n)\nSELECT \n  (SELECT COUNT(DISTINCT order_id) FROM periods WHERE period = 'this_week') AS this_week_order_count,\n  (SELECT COUNT(DISTINCT order_id) FROM periods WHERE period = 'last_week') AS last_week_order_count,\n  ROUND(\n    (COALESCE((SELECT COUNT(DISTINCT order_id) FROM periods WHERE period = 'this_week'), 0)::numeric - \n     COALESCE((SELECT COUNT(DISTINCT order_id) FROM periods WHERE period = 'last_week'), 0)) / \n    NULLIF((SELECT COUNT(DISTINCT order_id) FROM periods WHERE period = 'last_week'), 0) * 100, 2\n  ) AS mom_pct\nFROM periods\nLIMIT 1;",
+      "answer_b": "查询结果：this_week_order_count=116，last_week_order_count=1054，mom_pct=-88.99%。"
+    }
+  ],
+  "unchanged_pass": 113,
+  "unchanged_fail": 0,
+  "only_in_a": [],
+  "only_in_b": [],
+  "by_category": [
+    {
+      "category": "attribution",
+      "a_count": 25,
+      "b_count": 25,
+      "a_passed": 25,
+      "b_passed": 25,
+      "a_pass_rate": 1.0,
+      "b_pass_rate": 1.0,
+      "delta": 0.0
+    },
+    {
+      "category": "edge",
+      "a_count": 10,
+      "b_count": 10,
+      "a_passed": 10,
+      "b_passed": 10,
+      "a_pass_rate": 1.0,
+      "b_pass_rate": 1.0,
+      "delta": 0.0
+    },
+    {
+      "category": "fact",
+      "a_count": 40,
+      "b_count": 40,
+      "a_passed": 39,
+      "b_passed": 40,
+      "a_pass_rate": 0.975,
+      "b_pass_rate": 1.0,
+      "delta": 0.025
+    },
+    {
+      "category": "stress",
+      "a_count": 20,
+      "b_count": 20,
+      "a_passed": 20,
+      "b_passed": 19,
+      "a_pass_rate": 1.0,
+      "b_pass_rate": 0.95,
+      "delta": -0.05
+    },
+    {
+      "category": "trend",
+      "a_count": 25,
+      "b_count": 25,
+      "a_passed": 22,
+      "b_passed": 23,
+      "a_pass_rate": 0.88,
+      "b_pass_rate": 0.92,
+      "delta": 0.04
+    }
+  ],
+  "cost": {
+    "a_total": 0.3259,
+    "b_total": 0.3586,
+    "delta": 0.0327,
+    "delta_pct": 10.03,
+    "a_avg": 0.002716,
+    "b_avg": 0.002988,
+    "avg_delta_pct": 10.01
+  },
+  "latency": {
+    "a_p95": 16202.2,
+    "b_p95": 19419.6,
+    "a_avg": 10618.5,
+    "b_avg": 12385.5
+  },
+  "query": {
+    "a_avg": 1.33,
+    "b_avg": 1.36,
+    "a_llm": 3.31,
+    "b_llm": 3.35
+  },
+  "conclusion": "变好 4 题、变坏 3 题（共同题目 120 题）。 查询执行准确率 93.85% → 96.92%（+3.07 pp，变好）。 单次成本 ¥0.0027 → ¥0.0030（+0.0003 元，变坏）；P95 延迟 16202 → 19420 ms。 变好题目：F29、T22、T23、T24。 变坏题目：S08、T09、T18。"
+}

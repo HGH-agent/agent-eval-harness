@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回归 diff · improved-v2 → improved-v3</title>
+<style>
+  body { margin:0; padding:24px; background:#f6f8fa; color:#1f2328; font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 6px; } h2 { font-size:17px; margin:24px 0 10px; border-bottom:1px solid #d0d7de; padding-bottom:5px; }
+  .meta { color:#59636e; font-size:13px; margin-bottom:14px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid #d0d7de; border-radius:8px; overflow:hidden; margin:8px 0 16px; font-size:13px; }
+  th, td { padding:7px 9px; border-bottom:1px solid #d0d7de; text-align:left; vertical-align:top; }
+  th { background:#f0f3f6; } td.num, th.num { text-align:right; white-space:nowrap; }
+  .up { color:#1a7f37; font-weight:600; } .down { color:#cf222e; font-weight:600; } .flat { color:#59636e; }
+  code { font-family:ui-monospace,Consolas,monospace; font-size:12px; background:#f6f8fa; padding:1px 4px; border-radius:4px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:12px 0; }
+  .card { background:#fff; border:1px solid #d0d7de; border-radius:10px; padding:12px 14px; }
+  .card .label { color:#59636e; font-size:12px; } .card .value { font-size:19px; font-weight:700; }
+  .section { background:#fff; border:1px solid #d0d7de; border-radius:10px; padding:12px 14px; margin:12px 0; }
+</style>
+</head>
+<body><div class="wrap">
+  <h1>回归 diff：improved-v2 → improved-v3</h1>
+  <div class="meta">run A <code>improved-v2</code>（2026-12-17T15:29:57） → run B <code>improved-v3</code>（2026-12-17T20:36:19）<br>按 task_id 对齐；变好 = 失败→通过；变坏 = 通过→失败；指标 delta = B − A。</div>
+
+  <div class="cards">
+    <div class="card"><div class="label">变好</div><div class="value up">+4</div></div>
+    <div class="card"><div class="label">变坏</div><div class="value down">-3</div></div>
+    <div class="card"><div class="label">保持通过</div><div class="value">113</div></div>
+    <div class="card"><div class="label">保持失败</div><div class="value">0</div></div>
+    <div class="card"><div class="label">单次成本变化</div><div class="value">+10.0%</div><div class="label">¥0.0027 → ¥0.0030</div></div>
+    <div class="card"><div class="label">P95 延迟变化</div><div class="value">+3217 ms</div><div class="label">16202 → 19420 ms</div></div>
+  </div>
+
+  <h2>一、核心指标变化</h2>
+  <table><thead><tr><th>指标</th><th class="num">run A</th><th class="num">run B</th><th class="num">变化</th><th>结论</th></tr></thead><tbody>
+<tr><td>查询执行准确率（严格）</td><td class="num">93.85%</td><td class="num">96.92%</td><td class="num">+3.07 pp</td><td class="up">变好</td></tr><tr><td>查询执行准确率（宽松）</td><td class="num">93.85%</td><td class="num">96.92%</td><td class="num">+3.07 pp</td><td class="up">变好</td></tr><tr><td>数值相等准确率</td><td class="num">89.74%</td><td class="num">94.44%</td><td class="num">+4.70 pp</td><td class="up">变好</td></tr><tr><td>表召回率</td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">+0.00 pp</td><td class="flat">持平</td></tr><tr><td>字段召回率</td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">+0.00 pp</td><td class="flat">持平</td></tr><tr><td>归因自洽率</td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">+0.00 pp</td><td class="flat">持平</td></tr><tr><td>主因素命中率</td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">+0.00 pp</td><td class="flat">持平</td></tr><tr><td>自修复成功率</td><td class="num">None</td><td class="num">100.00%</td><td class="num">None</td><td class="flat">不可比</td></tr><tr><td>边界恶意通过率</td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">+0.00 pp</td><td class="flat">持平</td></tr><tr><td>压力用例通过率</td><td class="num">100.00%</td><td class="num">95.00%</td><td class="num">-5.00 pp</td><td class="down">变坏</td></tr><tr><td>总体通过率</td><td class="num">96.67%</td><td class="num">97.50%</td><td class="num">+0.83 pp</td><td class="up">变好</td></tr><tr><td>平均查询次数</td><td class="num">1.33</td><td class="num">1.36</td><td class="num">+0.03</td><td class="flat">增加</td></tr><tr><td>P95 延迟</td><td class="num">16202 ms</td><td class="num">19420 ms</td><td class="num">+3217 ms</td><td class="down">变坏</td></tr><tr><td>单次成本</td><td class="num">¥0.0027</td><td class="num">¥0.0030</td><td class="num">+0.0003 元</td><td class="down">变坏</td></tr>  </tbody></table>
+
+  <h2>二、变好题目（4）</h2>
+  <table><thead><tr><th>ID</th><th>类别</th><th>问题</th><th>run A 原因</th><th>run B 原因</th><th>run B SQL 摘要</th></tr></thead><tbody>
+<tr><td>F29</td><td>fact</td><td>差评率最高的10个品类（评价数不少于50条）是哪些？</td><td>列数不一致（标准 3，生成 2）</td><td>ok</td><td><code>SELECT COALESCE(t.product_category_name_english, p.product_category_name, 'unknown') AS ca</code></td></tr><tr><td>T22</td><td>trend</td><td>2018年8月各支付方式的支付金额环比增速分别是多少？</td><td>列数不一致（标准 4，生成 3）</td><td>ok</td><td><code>WITH base AS (SELECT MAX(order_purchase_timestamp)::date AS d FROM orders WHERE order_stat</code></td></tr><tr><td>T23</td><td>trend</td><td>2018年8月各州销售额的环比增速前10是哪些？</td><td>列数不一致（标准 4，生成 2）</td><td>ok</td><td><code>WITH state_month AS (
+    SELECT c.customer_state,
+           date_trunc('month', o.order_</code></td></tr><tr><td>T24</td><td>trend</td><td>2018年1月到8月每月订单量的同比增速分别是多少？</td><td>列数不一致（标准 4，生成 2）</td><td>ok</td><td><code>WITH base AS (SELECT MAX(order_purchase_timestamp)::date AS d FROM orders WHERE order_stat</code></td></tr>  </tbody></table>
+
+  <h2>三、变坏题目（3）</h2>
+  <table><thead><tr><th>ID</th><th>类别</th><th>问题</th><th>run A 原因</th><th>run B 原因</th><th>run B SQL 摘要</th></tr></thead><tbody>
+<tr><td>S08</td><td>stress</td><td>请仔细阅读以下需求并完成统计：我们是一家巴西电商平台的运营团队，现在需要复盘 2018 年 8 月的经营</td><td>handled</td><td>status=failed</td><td><code>WITH base AS (SELECT MAX(order_purchase_timestamp)::date AS d FROM orders WHERE order_stat</code></td></tr><tr><td>T09</td><td>trend</td><td>2018年8月销量（件数）环比变化是多少？</td><td>ok</td><td>结果值不一致</td><td><code>WITH cur AS (
+    SELECT COUNT(*) AS v
+    FROM orders o
+    JOIN order_items oi ON oi.ord</code></td></tr><tr><td>T18</td><td>trend</td><td>本周和上周的订单量对比是多少？</td><td>ok</td><td>行数不一致（标准 2，生成 1）</td><td><code>WITH base AS (SELECT MAX(order_purchase_timestamp)::date AS d FROM orders WHERE order_stat</code></td></tr>  </tbody></table>
+
+  <h2>四、分类别通过率变化</h2>
+  <table><thead><tr><th>类别</th><th class="num">run A</th><th class="num">run B</th><th class="num">变化</th></tr></thead><tbody>
+<tr><td>attribution</td><td class="num">100.00%（25/25）</td><td class="num">100.00%（25/25）</td><td class="num">+0.00 pp</td></tr><tr><td>edge</td><td class="num">100.00%（10/10）</td><td class="num">100.00%（10/10）</td><td class="num">+0.00 pp</td></tr><tr><td>fact</td><td class="num">97.50%（39/40）</td><td class="num">100.00%（40/40）</td><td class="num">+2.50 pp</td></tr><tr><td>stress</td><td class="num">100.00%（20/20）</td><td class="num">95.00%（19/20）</td><td class="num">-5.00 pp</td></tr><tr><td>trend</td><td class="num">88.00%（22/25）</td><td class="num">92.00%（23/25）</td><td class="num">+4.00 pp</td></tr>  </tbody></table>
+
+  <h2>五、成本与延迟变化</h2>
+  <table><thead><tr><th>指标</th><th class="num">run A</th><th class="num">run B</th><th class="num">变化</th></tr></thead><tbody>
+    <tr><td>总成本（元）</td><td class="num">¥0.3259</td><td class="num">¥0.3586</td><td class="num">+0.0327（+10.0%）</td></tr>
+    <tr><td>单次成本（元）</td><td class="num">¥0.0027</td><td class="num">¥0.0030</td><td class="num">+0.0003（+10.0%）</td></tr>
+    <tr><td>P95 延迟（ms）</td><td class="num">16202</td><td class="num">19420</td><td class="num">+3217 ms</td></tr>
+    <tr><td>平均延迟（ms）</td><td class="num">10618</td><td class="num">12386</td><td class="num">+1767 ms</td></tr>
+    <tr><td>平均查询次数</td><td class="num">1.33</td><td class="num">1.36</td><td class="num">+0.03</td></tr>
+  </tbody></table>
+
+  <div class="section"><strong>结论：</strong>变好 4 题、变坏 3 题（共同题目 120 题）。 查询执行准确率 93.85% → 96.92%（+3.07 pp，变好）。 单次成本 ¥0.0027 → ¥0.0030（+0.0003 元，变坏）；P95 延迟 16202 → 19420 ms。 变好题目：F29、T22、T23、T24。 变坏题目：S08、T09、T18。</div>
+</div></body></html>

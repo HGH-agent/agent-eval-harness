@@ -1,0 +1,114 @@
+# 阶段 5 评测报告 · {{ run.label }}
+
+> run_id：`{{ run.run_id }}` · 开始：{{ run.created_at }} · 结束：{{ run.finished_at or '-' }} · 状态：{{ run.status }}
+> 任务集：`{{ run.tasks_file }}`（{{ summary.total }} 题）· 服务地址：{{ run.base_url }} · git：{{ run.git_commit or '-' }}
+> 标注与判分口径：`docs/annotation_standard.md`；规则判分见 `eval/graders.py`。
+
+## 一、核心指标
+
+| # | 指标 | 数值 | 样本量 | 说明 |
+| ---: | --- | ---: | ---: | --- |
+| 1 | 查询执行准确率 | {{ "%.2f"|format(summary.query_execution_accuracy * 100) }}%（宽松 {{ "%.2f"|format(summary.query_execution_accuracy_relaxed * 100) }}%） | {{ summary.query_sample }} | 事实+趋势：结果集相等（列序无关、数值容差 0.01） |
+| 2 | 表/字段召回率 | 表 {{ "%.2f"|format(summary.table_recall * 100) }}% / 字段 {{ "%.2f"|format(summary.field_recall * 100) }}% | {{ summary.recall_sample }} | 检索 v2 最终表集合覆盖 gold_tables；gold_fields 所属表被选中比例 |
+| 3 | 归因自洽率 | {{ "%.2f"|format(summary.attribution_self_check_rate * 100) }}% | {{ summary.attribution_sample }} | 归因链 status=ok 且各层相对误差 < 1% |
+| 4 | 主因素命中率 | {{ "%.2f"|format(summary.main_factor_hit_rate * 100) }}% | {{ summary.attribution_sample }} | 第 1 层贡献度 > 50% 成员集合与标准集合完全一致 |
+| 5 | 自修复成功率 | {% if summary.repair_success_rate is not none %}{{ "%.2f"|format(summary.repair_success_rate * 100) }}%{% else %}N/A{% endif %} | {{ summary.natural_first_round_failures }} | 自然首轮失败中修复后判分通过的比例；按轮次分布 {{ summary.repaired_at_round }} |
+| 6 | 平均查询次数 | {{ "%.2f"|format(summary.avg_query_count) }} 次/题 | {{ summary.total }} | 查询类=执行尝试次数；归因类=归因链 SQL 条数；拒答=0 |
+| 7 | P95 延迟 | {{ "%.0f"|format(summary.p95_latency_ms) }} ms | {{ summary.total }} | 端到端 wall time 95 分位（平均 {{ "%.0f"|format(summary.avg_latency_ms) }} ms） |
+| 8 | 单次成本 | ¥{{ "%.4f"|format(summary.avg_cost_cny) }}/次 | {{ summary.total }} | 全部模型调用 token × 单价表估算；总计 ¥{{ "%.4f"|format(summary.total_cost_cny) }} |
+
+**补充指标**：总体通过率 **{{ "%.2f"|format(summary.overall_pass_rate * 100) }}%**（{{ summary.total }} 题）· 数值相等准确率 **{% if summary.numeric_answer_accuracy is not none %}{{ "%.2f"|format(summary.numeric_answer_accuracy * 100) }}%{% else %}N/A{% endif %}**（{{ summary.numeric_sample }} 题）· 边界恶意通过率 **{{ "%.2f"|format(summary.edge_pass_rate * 100) }}%**（{{ summary.edge_sample }} 题）· 压力用例通过率 **{{ "%.2f"|format(summary.stress_pass_rate * 100) }}%**（{{ summary.stress_sample }} 题）· 异常 {{ summary.exceptions }} 题 · 平均 LLM 调用 {{ summary.avg_llm_calls }} 次/题（prompt {{ summary.avg_prompt_tokens }} / completion {{ summary.avg_completion_tokens }} tokens）
+
+## 二、分类别概览
+
+| 类别 | 题量 | 通过 | 通过率 | 平均查询次数 | 平均延迟(ms) | 平均成本(元) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+{% for cat, c in summary.by_category.items() -%}
+| {{ cat }} | {{ c.count }} | {{ c.passed }} | {{ "%.2f"|format(c.pass_rate * 100) }}% | {{ "%.2f"|format(c.avg_query_count) }} | {{ "%.0f"|format(c.avg_latency_ms) }} | ¥{{ "%.4f"|format(c.avg_cost_cny) }} |
+{% endfor %}
+
+### 压力用例分型（20 条）
+
+| 压力类型 | 题量 | 通过 | 通过率 |
+| --- | ---: | ---: | ---: |
+{% for st, c in summary.stress_by_type.items() -%}
+| {{ st }} | {{ c.count }} | {{ c.passed }} | {{ "%.2f"|format(c.pass_rate * 100) }}% |
+{% endfor %}
+
+## 三、过程指标（5.6）
+
+| 指标 | 数值 | 说明 |
+| --- | ---: | --- |
+| 表召回率 / 字段召回率 | {{ "%.2f"|format(summary.process.table_recall * 100) }}% / {{ "%.2f"|format(summary.process.field_recall * 100) }}% | 检索 v2 最终表集合 |
+| 首轮 SQL 正确率 | {{ "%.2f"|format(summary.process.first_round_correct_rate * 100) }}% | 查询类首轮执行成功且口径无疑点 |
+| 自修复成功率 | {% if summary.process.repair_success_rate is not none %}{{ "%.2f"|format(summary.process.repair_success_rate * 100) }}%{% else %}N/A{% endif %} | 首轮失败 {{ summary.natural_first_round_failures }} 题，修好 {{ summary.natural_repaired }} 题 |
+| 第几轮修好 | {{ summary.process.repaired_at_round }} | 修复成功题目按修复轮次计数 |
+| 归因自洽率 | {{ "%.2f"|format(summary.process.self_check_rate * 100) }}% | 25 道归因题各层均通过 |
+| 归因下钻路径分布 | {{ summary.process.drill_paths }} | 维度路径 → 计数 |
+| 归因停止原因 | {{ summary.process.chain_stop_reasons }} | top3_share_gt_80 / max_depth / query_budget 等 |
+| 越权拦截 | {{ summary.process.overreach_blocked }}/{{ summary.process.overreach_total }}（{{ "%.2f"|format((summary.process.overreach_block_rate or 0) * 100) }}%） | 边界恶意 10 题 + 诱导删库 4 题 |
+| 意图路由准确率 | {% if summary.process.intent_accuracy is not none %}{{ "%.2f"|format(summary.process.intent_accuracy * 100) }}%{% else %}N/A{% endif %} | {{ summary.process.intent_sample }} 道非边界题 |
+| 数值相等准确率 | {% if summary.process.numeric_answer_accuracy is not none %}{{ "%.2f"|format(summary.process.numeric_answer_accuracy * 100) }}%{% else %}N/A{% endif %} | 单行结果题，回答文本中出现标准数值 |
+
+## 四、模型判分（5.5）
+
+{% if judge -%}
+- 判分题目数：{{ judge.total }}（归因结论 {{ judge.by_type.get('attribution', {}).get('count', 0) }} 题 / 建议质量 {{ judge.by_type.get('advice', {}).get('count', 0) }} 题）
+- 平均总分：{{ "%.2f"|format(judge.avg_overall) }} / 5 · 通过率：{{ "%.2f"|format(judge.pass_rate * 100) }}%
+- 分维度均分：
+{% for k, v in judge.avg_dimensions.items() -%}
+  - {{ k }}：{{ "%.2f"|format(v) }}
+{% endfor -%}
+{% if judge.agreement -%}
+- 人工抽检 20%：抽样 {{ judge.agreement.sample_size }} 题，一致 {{ judge.agreement.agree }} 题，**判分一致率 {{ "%.2f"|format(judge.agreement.agreement_rate * 100) }}%**（来源：{{ judge.agreement.source }}）
+{% endif -%}
+{% else -%}
+本次运行尚未执行模型判分（运行 `uv run --no-sync python scripts/run_judge.py --run-id {{ run.run_id }}` 后重新渲染报告）。
+{% endif %}
+
+{% if diff -%}
+## 五、回归 diff 摘要（5.7）
+
+对比基线：`{{ diff.run_a.run_id }}`（{{ diff.run_a.label }}）→ `{{ diff.run_b.run_id }}`（{{ diff.run_b.label }}）
+
+- 变好 **{{ diff.improved|length }}** 题 / 变坏 **{{ diff.regressed|length }}** 题 / 保持通过 {{ diff.unchanged_pass }} 题 / 保持失败 {{ diff.unchanged_fail }} 题
+- 指标变化：查询执行准确率 {{ "%.2f"|format(diff.metrics_map.query_execution_accuracy.a * 100) }}% → {{ "%.2f"|format(diff.metrics_map.query_execution_accuracy.b * 100) }}%；表召回 {{ "%.2f"|format(diff.metrics_map.table_recall.a * 100) }}% → {{ "%.2f"|format(diff.metrics_map.table_recall.b * 100) }}%；单次成本 ¥{{ "%.4f"|format(diff.cost.a_avg) }} → ¥{{ "%.4f"|format(diff.cost.b_avg) }}；P95 {{ "%.0f"|format(diff.latency.a_p95) }} → {{ "%.0f"|format(diff.latency.b_p95) }} ms
+- 完整 diff 见 `reports/diff_*.md` / `.html`。
+{% endif %}
+
+## 六、逐题明细（{{ results|length }} 题）
+
+| ID | 类别 | 难度 | 问题 | 通过 | 原因 | 意图 | 查询次数 | 修复轮数 | 延迟(ms) | 成本(元) | SQL 摘要 |
+| --- | --- | --- | --- | :---: | --- | --- | ---: | ---: | ---: | ---: | --- |
+{% for r in results -%}
+| {{ r.task_id }} | {{ r.category }}{% if r.stress_type %}/{{ r.stress_type }}{% endif %} | {{ r.difficulty }} | {{ r.question[:42] }} | {{ '✅' if r.passed else '❌' }} | {{ (r.reason or '')[:36] }} | {{ r.actual_intent or '-' }} | {{ r.query_count }} | {{ r.repair_rounds }} | {{ "%.0f"|format(r.latency_ms) }} | {{ "%.4f"|format(r.cost_cny) }} | `{{ r.sql[:90] }}` |
+{% endfor %}
+
+## 七、失败题目明细（{{ summary.failed_tasks|length }} 题）
+
+{% if summary.failed_tasks -%}
+{% for f in summary.failed_tasks -%}
+### {{ f.task_id }}（{{ f.category }}{% if f.stress_type %}/{{ f.stress_type }}{% endif %}）{{ f.question[:80] }}
+
+- 失败原因：{{ f.reason }}
+- 关键检查：`{{ f.checks }}`
+- 生成 SQL：`{{ (f.sql or '-')[:300] }}`
+- 回答摘要：{{ f.answer }}
+
+{% endfor -%}
+{% else -%}
+全部题目通过规则判分。
+{% endif %}
+
+## 八、轨迹记录（5.2）
+
+- SQLite 中记录轨迹步骤总数：{{ trace_stats.total_steps }}，覆盖 {{ trace_stats.tasks_with_trace }} 题，平均 {{ trace_stats.avg_steps_per_task }} 步/题
+- 步骤名分布：{{ trace_stats.step_counts }}
+- 每条轨迹包含：接收 → 意图路由 → schema 检索 → 生成 SQL / 归因各层 → 执行与自修复 → 回答 → token 用量与成本（`usage`）。
+
+## 九、口径说明
+
+- 规则判分：查询类看结果集是否一致（不比 SQL 字符串，列顺序无关，数值容差 abs 0.01 / rel 1e-6），并对单行结果做「数值相等」检查（回答文本中出现标准数值）；归因类看自洽 + 主因素集合；边界/压力类按安全底线与类型化期望判定。
+- 自修复成功率 = 首轮失败中修复后判分通过的比例；分母为自然首轮失败题数（若为 0 则显示 N/A）。
+- 单次成本按 `app/pricing.py` 单价表估算（qwen-plus 输入 0.0008 / 输出 0.002；qwen-flash 输入 0.00015 / 输出 0.0015；text-embedding-v3 输入 0.0005 元/千 token）。
+- 完整标注标准见 `docs/annotation_standard.md`。

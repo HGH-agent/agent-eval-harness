@@ -1,0 +1,127 @@
+name: eval-ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  offline-checks:
+    name: Offline deterministic checks (SQL guard / attribution / rule grader)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: biz_agent
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d biz_agent"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PG_HOST: 127.0.0.1
+      PG_PORT: "5432"
+      PG_DB: biz_agent
+      PG_USER: postgres
+      PG_PASSWORD: postgres
+      PG_READONLY_USER: postgres
+      PG_READONLY_PASSWORD: postgres
+      RETRIEVAL_MODE: v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: astral-sh/setup-uv@v5
+      - name: Install dependencies
+        run: uv sync --frozen
+      - name: Init schema + synthetic seed data
+        run: uv run --no-sync python scripts/ci_init_db.py
+      - name: Offline smoke (no LLM required)
+        run: uv run --no-sync python scripts/ci_smoke.py
+
+  live-eval:
+    name: Live /ask mini evaluation (requires LLM_API_KEY secret)
+    runs-on: ubuntu-latest
+    needs: offline-checks
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: biz_agent
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d biz_agent"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PG_HOST: 127.0.0.1
+      PG_PORT: "5432"
+      PG_DB: biz_agent
+      PG_USER: postgres
+      PG_PASSWORD: postgres
+      PG_READONLY_USER: postgres
+      PG_READONLY_PASSWORD: postgres
+      RETRIEVAL_MODE: v1
+      LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      LLM_MODEL: qwen-plus
+      LLM_LIGHT_MODEL: qwen-flash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: astral-sh/setup-uv@v5
+      - name: Install dependencies
+        run: uv sync --frozen
+      - name: Init schema + synthetic seed data
+        run: uv run --no-sync python scripts/ci_init_db.py
+      - name: Start API + run mini eval (8 tasks) + rule grader + Jinja2 report
+        if: ${{ env.LLM_API_KEY != '' }}
+        run: |
+          uv run --no-sync uvicorn app.main:app --host 127.0.0.1 --port 8000 > uvicorn.log 2>&1 &
+          API_PID=$!
+          for i in $(seq 1 40); do
+            if curl -sf http://127.0.0.1:8000/health; then break; fi
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:8000/health
+          uv run --no-sync python scripts/run_eval.py \
+            --tasks tasks/ci_eval.jsonl \
+            --label ci \
+            --base-url http://127.0.0.1:8000 \
+            --db eval/eval_runs.sqlite3 \
+            --out-dir reports \
+            --min-pass-rate 0.75
+          RC=$?
+          kill $API_PID || true
+          exit $RC
+      - name: Skip live eval when secret is missing
+        if: ${{ env.LLM_API_KEY == '' }}
+        run: echo "LLM_API_KEY secret not configured; live /ask eval skipped (offline checks already passed)."
+      - name: Show server log tail on failure
+        if: failure()
+        run: tail -n 80 uvicorn.log || true
+      - name: Upload eval report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: |
+            reports/eval_report_*.md
+            reports/eval_report_*.html
+            reports/eval_report_latest.md
+            reports/eval_report_latest.html
+            eval/eval_runs.sqlite3
+          if-no-files-found: ignore

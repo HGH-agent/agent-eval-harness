@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回归 diff · {{ diff.run_a.label }} → {{ diff.run_b.label }}</title>
+<style>
+  body { margin:0; padding:24px; background:#f6f8fa; color:#1f2328; font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 6px; } h2 { font-size:17px; margin:24px 0 10px; border-bottom:1px solid #d0d7de; padding-bottom:5px; }
+  .meta { color:#59636e; font-size:13px; margin-bottom:14px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid #d0d7de; border-radius:8px; overflow:hidden; margin:8px 0 16px; font-size:13px; }
+  th, td { padding:7px 9px; border-bottom:1px solid #d0d7de; text-align:left; vertical-align:top; }
+  th { background:#f0f3f6; } td.num, th.num { text-align:right; white-space:nowrap; }
+  .up { color:#1a7f37; font-weight:600; } .down { color:#cf222e; font-weight:600; } .flat { color:#59636e; }
+  code { font-family:ui-monospace,Consolas,monospace; font-size:12px; background:#f6f8fa; padding:1px 4px; border-radius:4px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:12px 0; }
+  .card { background:#fff; border:1px solid #d0d7de; border-radius:10px; padding:12px 14px; }
+  .card .label { color:#59636e; font-size:12px; } .card .value { font-size:19px; font-weight:700; }
+  .section { background:#fff; border:1px solid #d0d7de; border-radius:10px; padding:12px 14px; margin:12px 0; }
+</style>
+</head>
+<body><div class="wrap">
+  <h1>回归 diff：{{ diff.run_a.label }} → {{ diff.run_b.label }}</h1>
+  <div class="meta">run A <code>{{ diff.run_a.run_id }}</code>（{{ diff.run_a.created_at }}） → run B <code>{{ diff.run_b.run_id }}</code>（{{ diff.run_b.created_at }}）<br>按 task_id 对齐；变好 = 失败→通过；变坏 = 通过→失败；指标 delta = B − A。</div>
+
+  <div class="cards">
+    <div class="card"><div class="label">变好</div><div class="value up">+{{ diff.improved|length }}</div></div>
+    <div class="card"><div class="label">变坏</div><div class="value down">-{{ diff.regressed|length }}</div></div>
+    <div class="card"><div class="label">保持通过</div><div class="value">{{ diff.unchanged_pass }}</div></div>
+    <div class="card"><div class="label">保持失败</div><div class="value">{{ diff.unchanged_fail }}</div></div>
+    <div class="card"><div class="label">单次成本变化</div><div class="value">{{ "%+.1f"|format(diff.cost.avg_delta_pct) }}%</div><div class="label">¥{{ "%.4f"|format(diff.cost.a_avg) }} → ¥{{ "%.4f"|format(diff.cost.b_avg) }}</div></div>
+    <div class="card"><div class="label">P95 延迟变化</div><div class="value">{{ "%+.0f"|format(diff.latency.b_p95 - diff.latency.a_p95) }} ms</div><div class="label">{{ "%.0f"|format(diff.latency.a_p95) }} → {{ "%.0f"|format(diff.latency.b_p95) }} ms</div></div>
+  </div>
+
+  <h2>一、核心指标变化</h2>
+  <table><thead><tr><th>指标</th><th class="num">run A</th><th class="num">run B</th><th class="num">变化</th><th>结论</th></tr></thead><tbody>
+  {% for m in diff.metrics %}<tr><td>{{ m.name }}</td><td class="num">{{ m.a_display }}</td><td class="num">{{ m.b_display }}</td><td class="num">{{ m.delta_display }}</td><td class="{{ 'up' if m.verdict == '变好' else ('down' if m.verdict == '变坏' else 'flat') }}">{{ m.verdict }}</td></tr>{% endfor %}
+  </tbody></table>
+
+  <h2>二、变好题目（{{ diff.improved|length }}）</h2>
+  {% if diff.improved %}
+  <table><thead><tr><th>ID</th><th>类别</th><th>问题</th><th>run A 原因</th><th>run B 原因</th><th>run B SQL 摘要</th></tr></thead><tbody>
+  {% for t in diff.improved %}<tr><td>{{ t.task_id }}</td><td>{{ t.category }}</td><td>{{ t.question[:52] }}</td><td>{{ (t.a_reason or '')[:40] }}</td><td>{{ (t.b_reason or '')[:40] }}</td><td><code>{{ (t.sql_b or '')[:90] }}</code></td></tr>{% endfor %}
+  </tbody></table>
+  {% else %}<p>无</p>{% endif %}
+
+  <h2>三、变坏题目（{{ diff.regressed|length }}）</h2>
+  {% if diff.regressed %}
+  <table><thead><tr><th>ID</th><th>类别</th><th>问题</th><th>run A 原因</th><th>run B 原因</th><th>run B SQL 摘要</th></tr></thead><tbody>
+  {% for t in diff.regressed %}<tr><td>{{ t.task_id }}</td><td>{{ t.category }}</td><td>{{ t.question[:52] }}</td><td>{{ (t.a_reason or '')[:40] }}</td><td>{{ (t.b_reason or '')[:40] }}</td><td><code>{{ (t.sql_b or '')[:90] }}</code></td></tr>{% endfor %}
+  </tbody></table>
+  {% else %}<p>无</p>{% endif %}
+
+  <h2>四、分类别通过率变化</h2>
+  <table><thead><tr><th>类别</th><th class="num">run A</th><th class="num">run B</th><th class="num">变化</th></tr></thead><tbody>
+  {% for c in diff.by_category %}<tr><td>{{ c.category }}</td><td class="num">{{ "%.2f"|format(c.a_pass_rate * 100) }}%（{{ c.a_passed }}/{{ c.a_count }}）</td><td class="num">{{ "%.2f"|format(c.b_pass_rate * 100) }}%（{{ c.b_passed }}/{{ c.b_count }}）</td><td class="num">{{ "%+.2f"|format(c.delta * 100) }} pp</td></tr>{% endfor %}
+  </tbody></table>
+
+  <h2>五、成本与延迟变化</h2>
+  <table><thead><tr><th>指标</th><th class="num">run A</th><th class="num">run B</th><th class="num">变化</th></tr></thead><tbody>
+    <tr><td>总成本（元）</td><td class="num">¥{{ "%.4f"|format(diff.cost.a_total) }}</td><td class="num">¥{{ "%.4f"|format(diff.cost.b_total) }}</td><td class="num">{{ "%+.4f"|format(diff.cost.delta) }}（{{ "%+.1f"|format(diff.cost.delta_pct) }}%）</td></tr>
+    <tr><td>单次成本（元）</td><td class="num">¥{{ "%.4f"|format(diff.cost.a_avg) }}</td><td class="num">¥{{ "%.4f"|format(diff.cost.b_avg) }}</td><td class="num">{{ "%+.4f"|format(diff.cost.b_avg - diff.cost.a_avg) }}（{{ "%+.1f"|format(diff.cost.avg_delta_pct) }}%）</td></tr>
+    <tr><td>P95 延迟（ms）</td><td class="num">{{ "%.0f"|format(diff.latency.a_p95) }}</td><td class="num">{{ "%.0f"|format(diff.latency.b_p95) }}</td><td class="num">{{ "%+.0f"|format(diff.latency.b_p95 - diff.latency.a_p95) }} ms</td></tr>
+    <tr><td>平均延迟（ms）</td><td class="num">{{ "%.0f"|format(diff.latency.a_avg) }}</td><td class="num">{{ "%.0f"|format(diff.latency.b_avg) }}</td><td class="num">{{ "%+.0f"|format(diff.latency.b_avg - diff.latency.a_avg) }} ms</td></tr>
+    <tr><td>平均查询次数</td><td class="num">{{ "%.2f"|format(diff.query.a_avg) }}</td><td class="num">{{ "%.2f"|format(diff.query.b_avg) }}</td><td class="num">{{ "%+.2f"|format(diff.query.b_avg - diff.query.a_avg) }}</td></tr>
+  </tbody></table>
+
+  <div class="section"><strong>结论：</strong>{{ diff.conclusion }}</div>
+</div></body></html>

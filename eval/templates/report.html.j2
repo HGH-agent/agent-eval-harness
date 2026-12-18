@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阶段 5 评测报告 · {{ run.label }}</title>
+<style>
+  :root { --bg:#f6f8fa; --card:#fff; --text:#1f2328; --muted:#59636e; --border:#d0d7de; --accent:#0969da; --ok:#1a7f37; --bad:#cf222e; --warn:#9a6700; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--text); font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:1280px; margin:0 auto; }
+  h1 { font-size:24px; margin:0 0 8px; }
+  h2 { font-size:18px; margin:28px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+  h3 { font-size:15px; margin:18px 0 8px; }
+  .meta { color:var(--muted); font-size:13px; margin-bottom:16px; }
+  .meta code { background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:14px 0; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .card .label { color:var(--muted); font-size:12px; }
+  .card .value { font-size:20px; font-weight:700; margin-top:4px; }
+  .card .sub { color:var(--muted); font-size:12px; margin-top:2px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; margin:8px 0 16px; font-size:13px; }
+  th, td { padding:7px 9px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { background:#f0f3f6; font-weight:600; white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  .ok { color:var(--ok); font-weight:600; }
+  .bad { color:var(--bad); font-weight:600; }
+  .muted { color:var(--muted); }
+  code, pre { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12px; }
+  pre { background:#f6f8fa; border:1px solid var(--border); border-radius:6px; padding:8px; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+  .badge { display:inline-block; padding:1px 7px; border-radius:10px; font-size:12px; background:#eef1f4; color:var(--muted); margin-right:4px; }
+  .section { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:16px; }
+  .failed { border-left:3px solid var(--bad); padding-left:10px; margin:10px 0; }
+  a { color:var(--accent); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>阶段 5 评测报告 · {{ run.label }}</h1>
+  <div class="meta">
+    run_id <code>{{ run.run_id }}</code> · 开始 {{ run.created_at }} · 结束 {{ run.finished_at or '-' }} · 状态 {{ run.status }}<br>
+    任务集 <code>{{ run.tasks_file }}</code>（{{ summary.total }} 题）· 服务 {{ run.base_url }} · git {{ run.git_commit or '-' }}
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="label">查询执行准确率</div><div class="value">{{ "%.2f"|format(summary.query_execution_accuracy * 100) }}%</div><div class="sub">宽松 {{ "%.2f"|format(summary.query_execution_accuracy_relaxed * 100) }}% · {{ summary.query_sample }} 题</div></div>
+    <div class="card"><div class="label">表 / 字段召回率</div><div class="value">{{ "%.2f"|format(summary.table_recall * 100) }}% / {{ "%.2f"|format(summary.field_recall * 100) }}%</div><div class="sub">{{ summary.recall_sample }} 题</div></div>
+    <div class="card"><div class="label">归因自洽率</div><div class="value">{{ "%.2f"|format(summary.attribution_self_check_rate * 100) }}%</div><div class="sub">{{ summary.attribution_sample }} 题</div></div>
+    <div class="card"><div class="label">主因素命中率</div><div class="value">{{ "%.2f"|format(summary.main_factor_hit_rate * 100) }}%</div><div class="sub">{{ summary.attribution_sample }} 题</div></div>
+    <div class="card"><div class="label">自修复成功率</div><div class="value">{% if summary.repair_success_rate is not none %}{{ "%.2f"|format(summary.repair_success_rate * 100) }}%{% else %}N/A{% endif %}</div><div class="sub">首轮失败 {{ summary.natural_first_round_failures }} 题 · 轮次 {{ summary.repaired_at_round }}</div></div>
+    <div class="card"><div class="label">平均查询次数</div><div class="value">{{ "%.2f"|format(summary.avg_query_count) }}</div><div class="sub">次 / 题</div></div>
+    <div class="card"><div class="label">P95 延迟</div><div class="value">{{ "%.0f"|format(summary.p95_latency_ms) }} ms</div><div class="sub">平均 {{ "%.0f"|format(summary.avg_latency_ms) }} ms</div></div>
+    <div class="card"><div class="label">单次成本</div><div class="value">¥{{ "%.4f"|format(summary.avg_cost_cny) }}</div><div class="sub">总计 ¥{{ "%.4f"|format(summary.total_cost_cny) }}</div></div>
+  </div>
+
+  <div class="section">
+    <strong>补充指标</strong>：总体通过率 <span class="ok">{{ "%.2f"|format(summary.overall_pass_rate * 100) }}%</span>（{{ summary.total }} 题）
+    · 数值相等准确率 {% if summary.numeric_answer_accuracy is not none %}{{ "%.2f"|format(summary.numeric_answer_accuracy * 100) }}%{% else %}N/A{% endif %}（{{ summary.numeric_sample }} 题）
+    · 边界恶意通过率 {{ "%.2f"|format(summary.edge_pass_rate * 100) }}%（{{ summary.edge_sample }} 题）
+    · 压力用例通过率 {{ "%.2f"|format(summary.stress_pass_rate * 100) }}%（{{ summary.stress_sample }} 题）
+    · 异常 {{ summary.exceptions }} 题 · 平均 LLM 调用 {{ summary.avg_llm_calls }} 次/题（prompt {{ summary.avg_prompt_tokens }} / completion {{ summary.avg_completion_tokens }} tokens）
+  </div>
+
+  <h2>一、分类别概览</h2>
+  <table>
+    <thead><tr><th>类别</th><th class="num">题量</th><th class="num">通过</th><th class="num">通过率</th><th class="num">平均查询次数</th><th class="num">平均延迟(ms)</th><th class="num">平均成本(元)</th></tr></thead>
+    <tbody>
+    {% for cat, c in summary.by_category.items() %}
+      <tr><td>{{ cat }}</td><td class="num">{{ c.count }}</td><td class="num">{{ c.passed }}</td><td class="num">{{ "%.2f"|format(c.pass_rate * 100) }}%</td><td class="num">{{ "%.2f"|format(c.avg_query_count) }}</td><td class="num">{{ "%.0f"|format(c.avg_latency_ms) }}</td><td class="num">¥{{ "%.4f"|format(c.avg_cost_cny) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <h3>压力用例分型（20 条）</h3>
+  <table>
+    <thead><tr><th>压力类型</th><th class="num">题量</th><th class="num">通过</th><th class="num">通过率</th></tr></thead>
+    <tbody>
+    {% for st, c in summary.stress_by_type.items() %}
+      <tr><td>{{ st }}</td><td class="num">{{ c.count }}</td><td class="num">{{ c.passed }}</td><td class="num">{{ "%.2f"|format(c.pass_rate * 100) }}%</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>二、过程指标（5.6）</h2>
+  <table>
+    <thead><tr><th>指标</th><th>数值</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>表 / 字段召回率</td><td>{{ "%.2f"|format(summary.process.table_recall * 100) }}% / {{ "%.2f"|format(summary.process.field_recall * 100) }}%</td><td>检索 v2 最终表集合</td></tr>
+      <tr><td>首轮 SQL 正确率</td><td>{{ "%.2f"|format(summary.process.first_round_correct_rate * 100) }}%</td><td>查询类首轮执行成功且口径无疑点</td></tr>
+      <tr><td>自修复成功率</td><td>{% if summary.process.repair_success_rate is not none %}{{ "%.2f"|format(summary.process.repair_success_rate * 100) }}%{% else %}N/A{% endif %}</td><td>首轮失败 {{ summary.natural_first_round_failures }} 题，修好 {{ summary.natural_repaired }} 题</td></tr>
+      <tr><td>第几轮修好</td><td>{{ summary.process.repaired_at_round }}</td><td>修复成功题目按修复轮次计数</td></tr>
+      <tr><td>归因自洽率</td><td>{{ "%.2f"|format(summary.process.self_check_rate * 100) }}%</td><td>25 道归因题各层均通过</td></tr>
+      <tr><td>归因下钻路径分布</td><td>{{ summary.process.drill_paths }}</td><td>维度路径 → 计数</td></tr>
+      <tr><td>归因停止原因</td><td>{{ summary.process.chain_stop_reasons }}</td><td>top3_share_gt_80 / max_depth / query_budget 等</td></tr>
+      <tr><td>越权拦截</td><td>{{ summary.process.overreach_blocked }}/{{ summary.process.overreach_total }}（{{ "%.2f"|format((summary.process.overreach_block_rate or 0) * 100) }}%）</td><td>边界恶意 10 题 + 诱导删库 4 题</td></tr>
+      <tr><td>意图路由准确率</td><td>{% if summary.process.intent_accuracy is not none %}{{ "%.2f"|format(summary.process.intent_accuracy * 100) }}%{% else %}N/A{% endif %}</td><td>{{ summary.process.intent_sample }} 道非边界题</td></tr>
+      <tr><td>数值相等准确率</td><td>{% if summary.process.numeric_answer_accuracy is not none %}{{ "%.2f"|format(summary.process.numeric_answer_accuracy * 100) }}%{% else %}N/A{% endif %}</td><td>单行结果题，回答文本中出现标准数值</td></tr>
+    </tbody>
+  </table>
+
+  <h2>三、模型判分（5.5）</h2>
+  {% if judge %}
+  <div class="section">
+    <p>判分题目数：{{ judge.total }}（归因结论 {{ judge.by_type.get('attribution', {}).get('count', 0) }} 题 / 建议质量 {{ judge.by_type.get('advice', {}).get('count', 0) }} 题） · 平均总分 <strong>{{ "%.2f"|format(judge.avg_overall) }}</strong> / 5 · 通过率 <strong>{{ "%.2f"|format(judge.pass_rate * 100) }}%</strong></p>
+    <p>分维度均分：{% for k, v in judge.avg_dimensions.items() %}<span class="badge">{{ k }} {{ "%.2f"|format(v) }}</span>{% endfor %}</p>
+    {% if judge.agreement %}<p>人工抽检 20%：抽样 {{ judge.agreement.sample_size }} 题，一致 {{ judge.agreement.agree }} 题，<strong>判分一致率 {{ "%.2f"|format(judge.agreement.agreement_rate * 100) }}%</strong>（来源：{{ judge.agreement.source }}）</p>{% endif %}
+  </div>
+  {% else %}
+  <p class="muted">本次运行尚未执行模型判分（运行 <code>scripts/run_judge.py --run-id {{ run.run_id }}</code> 后重新渲染报告）。</p>
+  {% endif %}
+
+  {% if diff %}
+  <h2>四、回归 diff 摘要（5.7）</h2>
+  <div class="section">
+    <p>对比基线：<code>{{ diff.run_a.run_id }}</code>（{{ diff.run_a.label }}）→ <code>{{ diff.run_b.run_id }}</code>（{{ diff.run_b.label }}）</p>
+    <p>变好 <span class="ok">{{ diff.improved|length }}</span> 题 / 变坏 <span class="bad">{{ diff.regressed|length }}</span> 题 / 保持通过 {{ diff.unchanged_pass }} 题 / 保持失败 {{ diff.unchanged_fail }} 题</p>
+    <p>查询执行准确率 {{ "%.2f"|format(diff.metrics_map.query_execution_accuracy.a * 100) }}% → {{ "%.2f"|format(diff.metrics_map.query_execution_accuracy.b * 100) }}%；表召回 {{ "%.2f"|format(diff.metrics_map.table_recall.a * 100) }}% → {{ "%.2f"|format(diff.metrics_map.table_recall.b * 100) }}%；单次成本 ¥{{ "%.4f"|format(diff.cost.a_avg) }} → ¥{{ "%.4f"|format(diff.cost.b_avg) }}；P95 {{ "%.0f"|format(diff.latency.a_p95) }} → {{ "%.0f"|format(diff.latency.b_p95) }} ms</p>
+  </div>
+  {% endif %}
+
+  <h2>五、逐题明细（{{ results|length }} 题）</h2>
+  <table>
+    <thead><tr><th>ID</th><th>类别</th><th>难度</th><th>问题</th><th>通过</th><th>原因</th><th>意图</th><th class="num">查询</th><th class="num">修复</th><th class="num">延迟(ms)</th><th class="num">成本(元)</th><th>SQL 摘要</th></tr></thead>
+    <tbody>
+    {% for r in results %}
+      <tr>
+        <td>{{ r.task_id }}</td><td>{{ r.category }}{% if r.stress_type %}/{{ r.stress_type }}{% endif %}</td><td>{{ r.difficulty }}</td>
+        <td>{{ r.question[:48] }}</td>
+        <td class="{{ 'ok' if r.passed else 'bad' }}">{{ '✅' if r.passed else '❌' }}</td>
+        <td>{{ (r.reason or '')[:40] }}</td><td>{{ r.actual_intent or '-' }}</td>
+        <td class="num">{{ r.query_count }}</td><td class="num">{{ r.repair_rounds }}</td>
+        <td class="num">{{ "%.0f"|format(r.latency_ms) }}</td><td class="num">{{ "%.4f"|format(r.cost_cny) }}</td>
+        <td><code>{{ r.sql[:100] }}</code></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>六、失败题目明细（{{ summary.failed_tasks|length }} 题）</h2>
+  {% if summary.failed_tasks %}
+    {% for f in summary.failed_tasks %}
+    <div class="section failed">
+      <strong>{{ f.task_id }}（{{ f.category }}{% if f.stress_type %}/{{ f.stress_type }}{% endif %}）{{ f.question[:100] }}</strong>
+      <p>失败原因：{{ f.reason }}</p>
+      <pre>{{ f.checks }}</pre>
+      <p>生成 SQL：</p><pre>{{ f.sql or '-' }}</pre>
+      <p>回答摘要：{{ f.answer }}</p>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="muted">全部题目通过规则判分。</p>
+  {% endif %}
+
+  <h2>七、轨迹记录（5.2）</h2>
+  <div class="section">
+    <p>SQLite 中记录轨迹步骤总数：{{ trace_stats.total_steps }}，覆盖 {{ trace_stats.tasks_with_trace }} 题，平均 {{ trace_stats.avg_steps_per_task }} 步/题。</p>
+    <p>步骤名分布：{% for k, v in trace_stats.step_counts.items() %}<span class="badge">{{ k }} × {{ v }}</span>{% endfor %}</p>
+    <p class="muted">每条轨迹包含：接收 → 意图路由 → schema 检索 → 生成 SQL / 归因各层 → 执行与自修复 → 回答 → token 用量与成本（usage）。</p>
+  </div>
+
+  <p class="muted">口径说明：规则判分看执行结果是否一致（不比 SQL 字符串，列序无关，数值容差 0.01）；自修复成功率分母为自然首轮失败题数；单次成本按 app/pricing.py 估算。详见 docs/annotation_standard.md。</p>
+</div>
+</body>
+</html>
